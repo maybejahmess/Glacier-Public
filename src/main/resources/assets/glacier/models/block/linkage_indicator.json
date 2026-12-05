@@ -1,0 +1,82 @@
+{
+  "textures": {
+    "particle": "#front"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        3,
+        14
+      ],
+      "to": [
+        13,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            12,
+            12
+          ],
+          "texture": "#front",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            12
+          ],
+          "texture": "#front",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            2,
+            2,
+            12
+          ],
+          "texture": "#back",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            2,
+            14,
+            12
+          ],
+          "texture": "#front",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            2,
+            2,
+            0
+          ],
+          "texture": "#front",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            12,
+            14,
+            2,
+            12
+          ],
+          "texture": "#front",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

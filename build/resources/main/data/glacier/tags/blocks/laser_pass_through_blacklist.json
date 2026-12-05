@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "glacier:light_disruption_field_field",
+    "glacier:light_disruption_field_emitter"
+  ]
+}

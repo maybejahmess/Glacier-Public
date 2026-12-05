@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "glacier:block/compressed_smoke_field_field_top"
+    }
+}

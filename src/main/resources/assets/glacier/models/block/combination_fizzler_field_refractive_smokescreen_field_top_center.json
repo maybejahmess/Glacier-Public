@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao",
+  "textures": {
+    "left": "glacier:block/refractive_smokescreen_field_field_top",
+    "right": "glacier:block/refractive_smokescreen_field_field_top"
+  }
+}

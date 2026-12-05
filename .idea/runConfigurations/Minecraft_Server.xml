@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+	<configuration default="false" factoryName="Application" name="Minecraft Server" type="Application">
+		<option name="MAIN_CLASS_NAME" value="net.fabricmc.devlaunchinjector.Main"/>
+		<module name="PortalMod_Glacier_Rebrand_FULL_SRC.main"/>
+		<option name="PROGRAM_PARAMETERS" value="nogui"/>
+		<option name="VM_PARAMETERS" value="-Dfabric.dli.config=Z:\Axos@@0020Portal@@0020Mod\PortalMod_Glacier_Rebrand_FULL_SRC\.gradle\loom-cache\launch.cfg -Dfabric.dli.env=server -Xmx3G -XX:+IgnoreUnrecognizedVMOptions --add-exports=java.base/sun.security.util=ALL-UNNAMED --add-exports=jdk.naming.dns/com.sun.jndi.dns=java.naming --add-opens=java.base/java.util.jar=ALL-UNNAMED -Dfabric.dli.main=net.minecraftforge.userdev.LaunchTesting"/>
+		<option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/run/"/>
+		<method v="2">
+			<option enabled="true" name="Make"/>
+		</method>
+		<envs>
+			<env name="MOD_CLASSES" value="main%%Z:\Axos Portal Mod\PortalMod_Glacier_Rebrand_FULL_SRC\build\resources\main;main%%Z:\Axos Portal Mod\PortalMod_Glacier_Rebrand_FULL_SRC\build\classes\java\main"/><env name="MCP_MAPPINGS" value="loom.stub"/><env name="MCP_VERSION" value="20210115.111550"/><env name="FORGE_VERSION" value="36.2.42"/><env name="FORGE_GROUP" value="net.minecraftforge"/><env name="target" value="fmluserdevserver"/><env name="MC_VERSION" value="1.16.5"/>
+		</envs>
+		<shortenClasspath name="ARGS_FILE"/>
+	<classpathModifications/></configuration>
+</component>

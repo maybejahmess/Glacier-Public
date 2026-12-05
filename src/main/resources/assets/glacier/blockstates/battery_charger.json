@@ -1,0 +1,788 @@
+{
+  "variants": {
+    "charge=0,facing=north,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=north,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=north,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=north,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=north,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=north,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=north,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=north,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger"
+    },
+    "charge=1,facing=north,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_1"
+    },
+    "charge=2,facing=north,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_2"
+    },
+    "charge=3,facing=north,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_3"
+    },
+    "charge=0,facing=east,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=east,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=east,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=east,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=east,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=east,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=east,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=east,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "y": 90
+    },
+    "charge=1,facing=east,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 90
+    },
+    "charge=2,facing=east,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 90
+    },
+    "charge=3,facing=east,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 90
+    },
+    "charge=0,facing=south,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=south,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=south,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=south,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=south,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=south,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=south,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=south,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "y": 180
+    },
+    "charge=1,facing=south,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 180
+    },
+    "charge=2,facing=south,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 180
+    },
+    "charge=3,facing=south,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 180
+    },
+    "charge=0,facing=west,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=west,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=west,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=west,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=west,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=west,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=west,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=west,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "y": 270
+    },
+    "charge=1,facing=west,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "y": 270
+    },
+    "charge=2,facing=west,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "y": 270
+    },
+    "charge=3,facing=west,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "y": 270
+    },
+    "charge=0,facing=up,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "x": 270
+    },
+    "charge=1,facing=up,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270
+    },
+    "charge=2,facing=up,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270
+    },
+    "charge=3,facing=up,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270
+    },
+    "charge=0,facing=up,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "x": 270,
+      "y": 90
+    },
+    "charge=1,facing=up,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270,
+      "y": 90
+    },
+    "charge=2,facing=up,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270,
+      "y": 90
+    },
+    "charge=3,facing=up,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270,
+      "y": 90
+    },
+    "charge=0,facing=up,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "x": 270,
+      "y": 180
+    },
+    "charge=1,facing=up,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270,
+      "y": 180
+    },
+    "charge=2,facing=up,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270,
+      "y": 180
+    },
+    "charge=3,facing=up,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270,
+      "y": 180
+    },
+    "charge=0,facing=up,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "x": 270,
+      "y": 270
+    },
+    "charge=1,facing=up,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270,
+      "y": 270
+    },
+    "charge=2,facing=up,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270,
+      "y": 270
+    },
+    "charge=3,facing=up,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270,
+      "y": 270
+    },
+    "charge=0,facing=up,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "x": 270
+    },
+    "charge=1,facing=up,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270
+    },
+    "charge=2,facing=up,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270
+    },
+    "charge=3,facing=up,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270
+    },
+    "charge=0,facing=up,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "x": 270,
+      "y": 90
+    },
+    "charge=1,facing=up,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270,
+      "y": 90
+    },
+    "charge=2,facing=up,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270,
+      "y": 90
+    },
+    "charge=3,facing=up,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270,
+      "y": 90
+    },
+    "charge=0,facing=up,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "x": 270,
+      "y": 180
+    },
+    "charge=1,facing=up,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270,
+      "y": 180
+    },
+    "charge=2,facing=up,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270,
+      "y": 180
+    },
+    "charge=3,facing=up,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270,
+      "y": 180
+    },
+    "charge=0,facing=up,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "x": 270,
+      "y": 270
+    },
+    "charge=1,facing=up,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 270,
+      "y": 270
+    },
+    "charge=2,facing=up,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 270,
+      "y": 270
+    },
+    "charge=3,facing=up,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 270,
+      "y": 270
+    },
+    "charge=0,facing=down,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "x": 90
+    },
+    "charge=1,facing=down,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90
+    },
+    "charge=2,facing=down,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90
+    },
+    "charge=3,facing=down,powered=false,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90
+    },
+    "charge=0,facing=down,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "x": 90,
+      "y": 90
+    },
+    "charge=1,facing=down,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90,
+      "y": 90
+    },
+    "charge=2,facing=down,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90,
+      "y": 90
+    },
+    "charge=3,facing=down,powered=false,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90,
+      "y": 90
+    },
+    "charge=0,facing=down,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "x": 90,
+      "y": 180
+    },
+    "charge=1,facing=down,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90,
+      "y": 180
+    },
+    "charge=2,facing=down,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90,
+      "y": 180
+    },
+    "charge=3,facing=down,powered=false,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90,
+      "y": 180
+    },
+    "charge=0,facing=down,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "x": 90,
+      "y": 270
+    },
+    "charge=1,facing=down,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90,
+      "y": 270
+    },
+    "charge=2,facing=down,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90,
+      "y": 270
+    },
+    "charge=3,facing=down,powered=false,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90,
+      "y": 270
+    },
+    "charge=0,facing=down,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger",
+      "x": 90
+    },
+    "charge=1,facing=down,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90
+    },
+    "charge=2,facing=down,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90
+    },
+    "charge=3,facing=down,powered=true,rotation=north": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90
+    },
+    "charge=0,facing=down,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger",
+      "x": 90,
+      "y": 90
+    },
+    "charge=1,facing=down,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90,
+      "y": 90
+    },
+    "charge=2,facing=down,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90,
+      "y": 90
+    },
+    "charge=3,facing=down,powered=true,rotation=east": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90,
+      "y": 90
+    },
+    "charge=0,facing=down,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger",
+      "x": 90,
+      "y": 180
+    },
+    "charge=1,facing=down,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90,
+      "y": 180
+    },
+    "charge=2,facing=down,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90,
+      "y": 180
+    },
+    "charge=3,facing=down,powered=true,rotation=south": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90,
+      "y": 180
+    },
+    "charge=0,facing=down,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger",
+      "x": 90,
+      "y": 270
+    },
+    "charge=1,facing=down,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_1",
+      "x": 90,
+      "y": 270
+    },
+    "charge=2,facing=down,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_2",
+      "x": 90,
+      "y": 270
+    },
+    "charge=3,facing=down,powered=true,rotation=west": {
+      "model": "glacier:block/battery_charger_3",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

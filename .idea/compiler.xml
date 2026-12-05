@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="1.8" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_STRING" value="&quot;-AoutRefMapFile=Z:\axos mods\portalmodrelated\PortalMod_Glacier_Rebrand_FULL_SRC\build\classes\java\main\glacier.refmap.json&quot; -AdefaultObfuscationEnv=named:intermediary -Aquiet=true &quot;-AoutMapFileNamedIntermediary=Z:\axos mods\portalmodrelated\PortalMod_Glacier_Rebrand_FULL_SRC\build\loom-cache\mixin-map-loom.mappings.1_16_5.layered+8b0048e2-v2-forge-36.2.42.main.tiny&quot; -AinMapFileNamedIntermediary=C:\Users\dtrys\.gradle\caches\fabric-loom\1.16.5\loom.mappings.1_16_5.layered+8b0048e2-v2-forge-36.2.42\mappings-mixin-srg.tiny" />
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="PortalMod_Glacier_Rebrand_FULL_SRC.test" options="&quot;-AoutRefMapFile=Z:\axos mods\portalmodrelated\PortalMod_Glacier_Rebrand_FULL_SRC\build\classes\java\test\test-glacier.refmap.json&quot; -AdefaultObfuscationEnv=named:intermediary -Aquiet=true &quot;-AoutMapFileNamedIntermediary=Z:\axos mods\portalmodrelated\PortalMod_Glacier_Rebrand_FULL_SRC\build\loom-cache\mixin-map-loom.mappings.1_16_5.layered+8b0048e2-v2-forge-36.2.42.test.tiny&quot; -AinMapFileNamedIntermediary=C:\Users\dtrys\.gradle\caches\fabric-loom\1.16.5\loom.mappings.1_16_5.layered+8b0048e2-v2-forge-36.2.42\mappings-mixin-srg.tiny" />
+    </option>
+  </component>
+</project>

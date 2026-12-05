@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "glacier:morality_sensitivity_sensor_emitter",
+    "glacier:morality_sensitivity_sensor_field",
+    "glacier:mortality_sensitive_sensor_emitter",
+    "glacier:light_disruption_field_emitter",
+    "glacier:light_disruption_field_field",
+    "glacier:refractive_smokescreen_field_emitter",
+    "glacier:refractive_smokescreen_field_field",
+    "glacier:combination_fizzler_emitter",
+    "glacier:combination_fizzler_field"
+  ]
+}

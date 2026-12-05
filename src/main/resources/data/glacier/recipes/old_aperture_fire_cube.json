@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MCM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:magma_block"
+    },
+    "C": {
+      "item": "portalmod:vintage_cube"
+    }
+  },
+  "result": {
+    "item": "glacier:old_aperture_fire_cube",
+    "count": 1
+  }
+}

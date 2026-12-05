@@ -1,0 +1,9 @@
+{
+  "parent": "glacier:block/fizzler_emitter_open_top_horizontal",
+  "textures": {
+    "1": "glacier:block/morality_sensitivity_sensor_field_top_left_green",
+    "2": "glacier:block/morality_sensitivity_sensor_field_top_right_green",
+    "particle": "glacier:block/morality_sensitivity_sensor_emitter",
+    "base": "glacier:block/morality_sensitivity_sensor_emitter"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side",
+  "textures": {
+    "pane": "glacier:block/purple_stained_reflective_glass",
+    "edge": "glacier:block/purple_stained_reflective_glass_top"
+  }
+}

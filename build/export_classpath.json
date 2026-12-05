@@ -1,0 +1,18 @@
+{
+  "projectPath": ":",
+  "classpaths": {
+    "test": [
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\build\\resources\\test",
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\build\\classes\\java\\test",
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\out\\test\\resources",
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\out\\test\\classes"
+    ],
+    "main": [
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\build\\resources\\main",
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\build\\classes\\java\\main",
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\build\\devlibs\\Glacier-1.16.5-0.1.8-dev.jar",
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\out\\production\\resources",
+      "Z:\\axos mods\\portalmodrelated\\PortalMod_Glacier_Rebrand_FULL_SRC\\out\\production\\classes"
+    ]
+  }
+}

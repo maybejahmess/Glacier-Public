@@ -1,0 +1,884 @@
+{
+  "variants": {
+    "active=false,corner=up_left,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/up_left"
+    },
+    "active=true,corner=up_left,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/up_left"
+    },
+    "active=false,corner=up_right,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/up_right"
+    },
+    "active=true,corner=up_right,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/up_right"
+    },
+    "active=false,corner=down_right,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/down_right"
+    },
+    "active=true,corner=down_right,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/down_right_on"
+    },
+    "active=false,corner=down_left,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/down_left"
+    },
+    "active=true,corner=down_left,direction=north,facing=up": {
+      "model": "glacier:block/sendificator/down_left"
+    },
+    "active=false,corner=up_left,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/up_left",
+      "y": 90
+    },
+    "active=true,corner=up_left,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/up_left",
+      "y": 90
+    },
+    "active=false,corner=up_right,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/up_right",
+      "y": 90
+    },
+    "active=true,corner=up_right,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/up_right",
+      "y": 90
+    },
+    "active=false,corner=down_right,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/down_right",
+      "y": 90
+    },
+    "active=true,corner=down_right,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "y": 90
+    },
+    "active=false,corner=down_left,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/down_left",
+      "y": 90
+    },
+    "active=true,corner=down_left,direction=east,facing=up": {
+      "model": "glacier:block/sendificator/down_left",
+      "y": 90
+    },
+    "active=false,corner=up_left,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/up_left",
+      "y": 180
+    },
+    "active=true,corner=up_left,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/up_left",
+      "y": 180
+    },
+    "active=false,corner=up_right,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/up_right",
+      "y": 180
+    },
+    "active=true,corner=up_right,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/up_right",
+      "y": 180
+    },
+    "active=false,corner=down_right,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/down_right",
+      "y": 180
+    },
+    "active=true,corner=down_right,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "y": 180
+    },
+    "active=false,corner=down_left,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/down_left",
+      "y": 180
+    },
+    "active=true,corner=down_left,direction=south,facing=up": {
+      "model": "glacier:block/sendificator/down_left",
+      "y": 180
+    },
+    "active=false,corner=up_left,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/up_left",
+      "y": 270
+    },
+    "active=true,corner=up_left,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/up_left",
+      "y": 270
+    },
+    "active=false,corner=up_right,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/up_right",
+      "y": 270
+    },
+    "active=true,corner=up_right,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/up_right",
+      "y": 270
+    },
+    "active=false,corner=down_right,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/down_right",
+      "y": 270
+    },
+    "active=true,corner=down_right,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "y": 270
+    },
+    "active=false,corner=down_left,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/down_left",
+      "y": 270
+    },
+    "active=true,corner=down_left,direction=west,facing=up": {
+      "model": "glacier:block/sendificator/down_left",
+      "y": 270
+    },
+    "active=false,corner=up_left,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180,
+      "y": 180
+    },
+    "active=true,corner=up_left,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180,
+      "y": 180
+    },
+    "active=false,corner=up_right,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180,
+      "y": 180
+    },
+    "active=true,corner=up_right,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180,
+      "y": 180
+    },
+    "active=false,corner=down_right,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 180,
+      "y": 180
+    },
+    "active=true,corner=down_right,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 180,
+      "y": 180
+    },
+    "active=false,corner=down_left,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180,
+      "y": 180
+    },
+    "active=true,corner=down_left,direction=north,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180,
+      "y": 180
+    },
+    "active=false,corner=up_left,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180,
+      "y": 270
+    },
+    "active=true,corner=up_left,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180,
+      "y": 270
+    },
+    "active=false,corner=up_right,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180,
+      "y": 270
+    },
+    "active=true,corner=up_right,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180,
+      "y": 270
+    },
+    "active=false,corner=down_right,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 180,
+      "y": 270
+    },
+    "active=true,corner=down_right,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 180,
+      "y": 270
+    },
+    "active=false,corner=down_left,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180,
+      "y": 270
+    },
+    "active=true,corner=down_left,direction=east,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180,
+      "y": 270
+    },
+    "active=false,corner=up_left,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180
+    },
+    "active=true,corner=up_left,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180
+    },
+    "active=false,corner=up_right,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180
+    },
+    "active=true,corner=up_right,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180
+    },
+    "active=false,corner=down_right,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 180
+    },
+    "active=true,corner=down_right,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 180
+    },
+    "active=false,corner=down_left,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180
+    },
+    "active=true,corner=down_left,direction=south,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180
+    },
+    "active=false,corner=up_left,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180,
+      "y": 90
+    },
+    "active=true,corner=up_left,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 180,
+      "y": 90
+    },
+    "active=false,corner=up_right,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180,
+      "y": 90
+    },
+    "active=true,corner=up_right,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 180,
+      "y": 90
+    },
+    "active=false,corner=down_right,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 180,
+      "y": 90
+    },
+    "active=true,corner=down_right,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 180,
+      "y": 90
+    },
+    "active=false,corner=down_left,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180,
+      "y": 90
+    },
+    "active=true,corner=down_left,direction=west,facing=down": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 180,
+      "y": 90
+    },
+    "active=false,corner=up_left,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_left,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_right,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_right,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_right,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_right,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_left,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_left,direction=north,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_left,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_left,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_right,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_right,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_right,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_right,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_left,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_left,direction=east,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_left,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_left,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_right,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_right,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_right,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_right,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_left,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_left,direction=south,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_left,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_left,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_right,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=up_right,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_right,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_right,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=down_left,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,corner=down_left,direction=west,facing=north": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,corner=up_left,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_left,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_right,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_right,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_right,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_right,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_left,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_left,direction=north,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_left,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_left,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_right,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_right,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_right,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_right,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_left,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_left,direction=east,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_left,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_left,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_right,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_right,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_right,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_right,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_left,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_left,direction=south,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_left,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_left,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_right,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=up_right,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_right,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_right,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=down_left,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,corner=down_left,direction=west,facing=east": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,corner=up_left,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=true,corner=up_left,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=false,corner=up_right,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=true,corner=up_right,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=false,corner=down_right,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270
+    },
+    "active=true,corner=down_right,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270
+    },
+    "active=false,corner=down_left,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=true,corner=down_left,direction=north,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=false,corner=up_left,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=true,corner=up_left,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=false,corner=up_right,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=true,corner=up_right,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=false,corner=down_right,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270
+    },
+    "active=true,corner=down_right,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270
+    },
+    "active=false,corner=down_left,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=true,corner=down_left,direction=east,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=false,corner=up_left,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=true,corner=up_left,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=false,corner=up_right,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=true,corner=up_right,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=false,corner=down_right,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270
+    },
+    "active=true,corner=down_right,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270
+    },
+    "active=false,corner=down_left,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=true,corner=down_left,direction=south,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=false,corner=up_left,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=true,corner=up_left,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270
+    },
+    "active=false,corner=up_right,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=true,corner=up_right,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270
+    },
+    "active=false,corner=down_right,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270
+    },
+    "active=true,corner=down_right,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270
+    },
+    "active=false,corner=down_left,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=true,corner=down_left,direction=west,facing=south": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270
+    },
+    "active=false,corner=up_left,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_left,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=up_right,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_right,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_right,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_right,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_left,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_left,direction=north,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=up_left,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_left,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=up_right,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_right,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_right,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_right,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_left,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_left,direction=east,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=up_left,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_left,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=up_right,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_right,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_right,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_right,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_left,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_left,direction=south,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=up_left,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_left,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/up_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=up_right,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=up_right,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/up_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_right,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/down_right",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_right,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/down_right_on",
+      "x": 270,
+      "y": 90
+    },
+    "active=false,corner=down_left,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,corner=down_left,direction=west,facing=west": {
+      "model": "glacier:block/sendificator/down_left",
+      "x": 270,
+      "y": 90
+    }
+  }
+}

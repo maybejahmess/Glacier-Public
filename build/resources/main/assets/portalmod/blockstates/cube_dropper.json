@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "open=false,half=upper,corner=up_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top"
+    },
+    "open=false,half=upper,corner=up_left,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled"
+    },
+    "open=false,half=upper,corner=up_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top",
+      "y": 90
+    },
+    "open=false,half=upper,corner=up_right,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled",
+      "y": 90
+    },
+    "open=false,half=upper,corner=down_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top",
+      "y": 180
+    },
+    "open=false,half=upper,corner=down_right,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled",
+      "y": 180
+    },
+    "open=false,half=upper,corner=down_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top",
+      "y": 270
+    },
+    "open=false,half=upper,corner=down_left,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled",
+      "y": 270
+    },
+    "open=false,half=lower,corner=up_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom"
+    },
+    "open=false,half=lower,corner=up_left,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom"
+    },
+    "open=false,half=lower,corner=up_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 90
+    },
+    "open=false,half=lower,corner=up_right,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 90
+    },
+    "open=false,half=lower,corner=down_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 180
+    },
+    "open=false,half=lower,corner=down_right,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 180
+    },
+    "open=false,half=lower,corner=down_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 270
+    },
+    "open=false,half=lower,corner=down_left,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 270
+    },
+    "open=true,half=upper,corner=up_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top_active"
+    },
+    "open=true,half=upper,corner=up_left,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled"
+    },
+    "open=true,half=upper,corner=up_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top_active",
+      "y": 90
+    },
+    "open=true,half=upper,corner=up_right,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled",
+      "y": 90
+    },
+    "open=true,half=upper,corner=down_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top_active",
+      "y": 180
+    },
+    "open=true,half=upper,corner=down_right,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled",
+      "y": 180
+    },
+    "open=true,half=upper,corner=down_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_top_active",
+      "y": 270
+    },
+    "open=true,half=upper,corner=down_left,disabled=true": {
+      "model": "glacier:block/disabled/cube_dropper_top_disabled",
+      "y": 270
+    },
+    "open=true,half=lower,corner=up_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom_active"
+    },
+    "open=true,half=lower,corner=up_left,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom"
+    },
+    "open=true,half=lower,corner=up_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom_active",
+      "y": 90
+    },
+    "open=true,half=lower,corner=up_right,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 90
+    },
+    "open=true,half=lower,corner=down_right,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom_active",
+      "y": 180
+    },
+    "open=true,half=lower,corner=down_right,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 180
+    },
+    "open=true,half=lower,corner=down_left,disabled=false": {
+      "model": "portalmod:block/cube_dropper_bottom_active",
+      "y": 270
+    },
+    "open=true,half=lower,corner=down_left,disabled=true": {
+      "model": "portalmod:block/cube_dropper_bottom",
+      "y": 270
+    }
+  }
+}

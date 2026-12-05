@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "facing=east,enabled=true,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=east,enabled=true,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=east,enabled=true,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=east,enabled=true,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=east,enabled=false,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=east,enabled=false,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=east,enabled=false,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=east,enabled=false,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=true,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=true,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=true,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=true,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=false,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=false,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=false,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=north,enabled=false,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=true,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=true,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=true,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=true,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=false,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=false,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=false,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=south,enabled=false,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=true,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=true,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=true,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=true,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=false,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=false,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=false,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=west,enabled=false,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=true,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=true,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=true,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=true,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=false,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=false,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=false,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=up,enabled=false,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=true,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=true,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=true,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=true,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=false,rotation=north": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=false,rotation=east": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=false,rotation=south": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    },
+    "facing=down,enabled=false,rotation=west": {
+      "model": "glacier:block/wall_laser_catcher_empty"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "portalmod:block/template_cube_dropper_top",
+  "textures": {
+    "base_left": "portalmod:block/cube_dropper_base_left",
+    "base_right": "portalmod:block/cube_dropper_base_right",
+    "bottom": "portalmod:block/cube_dropper_bottom",
+    "inside": "portalmod:block/cube_dropper_inside",
+    "ring_left": "glacier:block/disabled/cube_dropper_ring_left_disabled",
+    "ring_right": "glacier:block/disabled/cube_dropper_ring_right_disabled",
+    "top": "portalmod:block/cube_dropper_top"
+  }
+}

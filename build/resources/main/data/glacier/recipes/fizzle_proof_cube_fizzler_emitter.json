@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "glacier:fizzle_proof_cube"
+    },
+    {
+      "item": "portalmod:fizzler_emitter"
+    },
+    {
+      "item": "portalmod:fizzler_emitter"
+    }
+  ],
+  "result": {
+    "item": "glacier:fizzle_proof_cube_fizzler_emitter",
+    "count": 2
+  }
+}

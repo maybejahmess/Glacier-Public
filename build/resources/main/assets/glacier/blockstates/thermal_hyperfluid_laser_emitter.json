@@ -1,0 +1,200 @@
+{
+  "variants": {
+    "facing=east,powered=true,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 90
+    },
+    "facing=east,powered=true,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 90
+    },
+    "facing=east,powered=true,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 90
+    },
+    "facing=east,powered=true,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 90
+    },
+    "facing=north,powered=true,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active"
+    },
+    "facing=north,powered=true,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active"
+    },
+    "facing=north,powered=true,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active"
+    },
+    "facing=north,powered=true,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active"
+    },
+    "facing=south,powered=true,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 180
+    },
+    "facing=south,powered=true,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 180
+    },
+    "facing=south,powered=true,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 180
+    },
+    "facing=south,powered=true,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 180
+    },
+    "facing=west,powered=true,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 270
+    },
+    "facing=west,powered=true,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 270
+    },
+    "facing=west,powered=true,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 270
+    },
+    "facing=west,powered=true,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "y": 270
+    },
+    "facing=up,powered=true,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 270
+    },
+    "facing=up,powered=true,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 270,
+      "y": 90
+    },
+    "facing=up,powered=true,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 270,
+      "y": 180
+    },
+    "facing=up,powered=true,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,powered=true,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 90
+    },
+    "facing=down,powered=true,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 90,
+      "y": 90
+    },
+    "facing=down,powered=true,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 90,
+      "y": 180
+    },
+    "facing=down,powered=true,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter_active",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,powered=false,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 90
+    },
+    "facing=east,powered=false,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 90
+    },
+    "facing=east,powered=false,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 90
+    },
+    "facing=east,powered=false,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 90
+    },
+    "facing=north,powered=false,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter"
+    },
+    "facing=north,powered=false,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter"
+    },
+    "facing=north,powered=false,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter"
+    },
+    "facing=north,powered=false,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter"
+    },
+    "facing=south,powered=false,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 180
+    },
+    "facing=south,powered=false,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 180
+    },
+    "facing=south,powered=false,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 180
+    },
+    "facing=south,powered=false,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 180
+    },
+    "facing=west,powered=false,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 270
+    },
+    "facing=west,powered=false,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 270
+    },
+    "facing=west,powered=false,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 270
+    },
+    "facing=west,powered=false,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "y": 270
+    },
+    "facing=up,powered=false,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 270
+    },
+    "facing=up,powered=false,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 270,
+      "y": 90
+    },
+    "facing=up,powered=false,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 270,
+      "y": 180
+    },
+    "facing=up,powered=false,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,powered=false,rotation=north": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 90
+    },
+    "facing=down,powered=false,rotation=east": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 90,
+      "y": 90
+    },
+    "facing=down,powered=false,rotation=south": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 90,
+      "y": 180
+    },
+    "facing=down,powered=false,rotation=west": {
+      "model": "glacier:block/thermal_hyperfluid_laser_emitter",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

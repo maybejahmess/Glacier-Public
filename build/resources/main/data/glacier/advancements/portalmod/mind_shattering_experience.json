@@ -1,0 +1,23 @@
+{
+  "parent": "portalmod:portalmod/grab_entity",
+  "criteria": {
+    "requirement": {
+      "trigger": "glacier:mind_shattering_experience"
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "glacier:glass_cube"
+    },
+    "title": {
+      "translate": "advancements.glacier.mind_shattering_experience.title"
+    },
+    "description": {
+      "translate": "advancements.glacier.mind_shattering_experience.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

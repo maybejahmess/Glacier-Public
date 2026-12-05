@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "glacier:adhesion_gel",
+    "glacier:reflection_gel",
+    "glacier:cohesion_gel"
+  ]
+}

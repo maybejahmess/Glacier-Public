@@ -1,0 +1,733 @@
+{
+  "cool and insightful comment": "this could also be multipart for less files",
+  "variants": {
+    "half=lower,active=false,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_off"
+    },
+    "half=lower,active=false,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled"
+    },
+    "half=lower,active=false,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_off",
+      "x": 180
+    },
+    "half=lower,active=false,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 180
+    },
+    "half=lower,active=false,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_off",
+      "x": 90
+    },
+    "half=lower,active=false,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90
+    },
+    "half=lower,active=false,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_off",
+      "x": 90,
+      "y": 90
+    },
+    "half=lower,active=false,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=lower,active=false,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_off",
+      "x": 90,
+      "y": 180
+    },
+    "half=lower,active=false,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=lower,active=false,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_off",
+      "x": 90,
+      "y": 270
+    },
+    "half=lower,active=false,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=lower,active=true,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_on"
+    },
+    "half=lower,active=true,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled"
+    },
+    "half=lower,active=true,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_on",
+      "x": 180
+    },
+    "half=lower,active=true,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 180
+    },
+    "half=lower,active=true,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_on",
+      "x": 90
+    },
+    "half=lower,active=true,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90
+    },
+    "half=lower,active=true,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_on",
+      "x": 90,
+      "y": 90
+    },
+    "half=lower,active=true,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=lower,active=true,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_on",
+      "x": 90,
+      "y": 180
+    },
+    "half=lower,active=true,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=lower,active=true,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_bottom_on",
+      "x": 90,
+      "y": 270
+    },
+    "half=lower,active=true,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_bottom_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_off"
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled"
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_off",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_off",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_off",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_off",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_off",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=false,active=false,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_on"
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled"
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_on",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_on",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_on",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_on",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_unpressed_on",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=false,active=true,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_unpressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_off"
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled"
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_off",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_off",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_off",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_off",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_off",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=true,active=false,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_on"
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled"
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_on",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_on",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_on",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_on",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_normal_pressed_on",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=normal,pressed=true,active=true,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_normal_pressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_off"
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled"
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_off",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_off",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_off",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_off",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_off",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=false,active=false,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_on"
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled"
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_on",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_on",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_on",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_on",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_unpressed_on",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=false,active=true,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_unpressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_off"
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled"
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_off",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_off",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_off",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_off",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_off",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=true,active=false,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_on"
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled"
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_on",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_on",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_on",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_on",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_persistent_pressed_on",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=persistent,pressed=true,active=true,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_persistent_pressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_off"
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled"
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_off",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_off",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_off",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_off",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_off",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=false,active=false,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_on"
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled"
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_on",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_on",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_on",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_on",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_unpressed_on",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=false,active=true,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_unpressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_off"
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled"
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_off",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_off",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_off",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_off",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_off",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=true,active=false,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=up,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_on"
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=up,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled"
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=down,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_on",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=down,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=north,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_on",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=east,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_on",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=south,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_on",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=west,disabled=false": {
+      "model": "portalmod:block/standing_button_top_toggle_pressed_on",
+      "x": 90,
+      "y": 270
+    },
+    "half=upper,mode=toggle,pressed=true,active=true,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/standing_button_top_toggle_pressed_disabled",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

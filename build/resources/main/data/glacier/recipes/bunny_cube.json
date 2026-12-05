@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "FCF",
+    "   "
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:rabbit_hide"
+    },
+    "F": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "C": {
+      "item": "portalmod:storage_cube"
+    }
+  },
+  "result": {
+    "item": "glacier:bunny_cube"
+  }
+}

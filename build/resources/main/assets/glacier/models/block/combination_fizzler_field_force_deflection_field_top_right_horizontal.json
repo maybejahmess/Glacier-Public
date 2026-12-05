@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao_flat",
+  "textures": {
+    "left": "glacier:block/force_deflection_field_field_top_right",
+    "right": "glacier:block/force_deflection_field_field_top_right"
+  }
+}

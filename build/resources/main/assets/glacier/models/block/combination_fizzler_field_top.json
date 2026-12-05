@@ -1,0 +1,7 @@
+{
+	"parent": "portalmod:block/pane_no_ao",
+	"textures": {
+		"left":  "glacier:block/combination_fizzler_field_top",
+		"right": "glacier:block/combination_fizzler_field_top"
+	}
+}

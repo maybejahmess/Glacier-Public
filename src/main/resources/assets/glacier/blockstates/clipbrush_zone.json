@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "axis=x,configured=false,enabled=true":  {"model": "glacier:block/clipbrush_zone_null"},
+    "axis=z,configured=false,enabled=true":  {"model": "glacier:block/clipbrush_zone_null", "y": 90},
+    "axis=x,configured=false,enabled=false": {"model": "glacier:block/clipbrush_zone_null"},
+    "axis=z,configured=false,enabled=false": {"model": "glacier:block/clipbrush_zone_null", "y": 90},
+    "axis=x,configured=true,enabled=true":   {"model": "glacier:block/clipbrush_zone_on"},
+    "axis=z,configured=true,enabled=true":   {"model": "glacier:block/clipbrush_zone_on", "y": 90},
+    "axis=x,configured=true,enabled=false":  {"model": "glacier:block/clipbrush_zone_off"},
+    "axis=z,configured=true,enabled=false":  {"model": "glacier:block/clipbrush_zone_off", "y": 90}
+  }
+}

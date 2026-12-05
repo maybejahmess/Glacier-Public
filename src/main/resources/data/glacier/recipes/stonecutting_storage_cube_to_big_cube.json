@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "portalmod:storage_cube"
+  },
+  "result": "glacier:big_cube",
+  "count": 1
+}

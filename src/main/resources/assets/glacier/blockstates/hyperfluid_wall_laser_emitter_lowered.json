@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "facing=east,powered=true,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=east,powered=true,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=east,powered=true,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=east,powered=true,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=east,powered=false,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=east,powered=false,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=east,powered=false,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=east,powered=false,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=true,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=true,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=true,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=true,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=false,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=false,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=false,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=north,powered=false,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=true,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=true,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=true,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=true,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=false,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=false,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=false,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=south,powered=false,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=true,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=true,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=true,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=true,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=false,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=false,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=false,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=west,powered=false,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=true,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=true,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=true,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=true,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=false,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=false,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=false,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=up,powered=false,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=true,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=true,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=true,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=true,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=false,rotation=north": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=false,rotation=east": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=false,rotation=south": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    },
+    "facing=down,powered=false,rotation=west": {
+      "model": "glacier:block/hyperfluid_wall_laser_emitter_empty"
+    }
+  }
+}

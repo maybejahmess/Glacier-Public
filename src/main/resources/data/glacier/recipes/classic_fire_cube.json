@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MCM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:magma_block"
+    },
+    "C": {
+      "item": "glacier:classic_cube"
+    }
+  },
+  "result": {
+    "item": "glacier:classic_fire_cube",
+    "count": 1
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "variants": {
+    "reversed=false,activated=false,face=wall,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off"
+    },
+    "reversed=false,activated=false,face=wall,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled"
+    },
+    "reversed=false,activated=false,face=wall,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "y": 90
+    },
+    "reversed=false,activated=false,face=wall,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "y": 90
+    },
+    "reversed=false,activated=false,face=wall,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "y": 180
+    },
+    "reversed=false,activated=false,face=wall,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "y": 180
+    },
+    "reversed=false,activated=false,face=wall,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "y": 270
+    },
+    "reversed=false,activated=false,face=wall,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "y": 270
+    },
+    "reversed=false,activated=false,face=floor,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=false,activated=false,face=floor,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=false,activated=false,face=floor,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=false,activated=false,face=floor,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=false,activated=false,face=floor,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=false,activated=false,face=floor,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=false,activated=false,face=floor,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=false,activated=false,face=floor,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=false,activated=false,face=ceiling,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=false,activated=false,face=ceiling,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=false,activated=false,face=ceiling,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=false,activated=false,face=ceiling,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=false,activated=false,face=ceiling,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=false,activated=false,face=ceiling,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=false,activated=false,face=ceiling,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_off",
+      "x": 90,
+      "y": 270
+    },
+    "reversed=false,activated=false,face=ceiling,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "reversed=false,activated=true,face=wall,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on"
+    },
+    "reversed=false,activated=true,face=wall,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled"
+    },
+    "reversed=false,activated=true,face=wall,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "y": 90
+    },
+    "reversed=false,activated=true,face=wall,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "y": 90
+    },
+    "reversed=false,activated=true,face=wall,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "y": 180
+    },
+    "reversed=false,activated=true,face=wall,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "y": 180
+    },
+    "reversed=false,activated=true,face=wall,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "y": 270
+    },
+    "reversed=false,activated=true,face=wall,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "y": 270
+    },
+    "reversed=false,activated=true,face=floor,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=false,activated=true,face=floor,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=false,activated=true,face=floor,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=false,activated=true,face=floor,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=false,activated=true,face=floor,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=false,activated=true,face=floor,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=false,activated=true,face=floor,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=false,activated=true,face=floor,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=false,activated=true,face=ceiling,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=false,activated=true,face=ceiling,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=false,activated=true,face=ceiling,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=false,activated=true,face=ceiling,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=false,activated=true,face=ceiling,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=false,activated=true,face=ceiling,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=false,activated=true,face=ceiling,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_on",
+      "x": 90,
+      "y": 270
+    },
+    "reversed=false,activated=true,face=ceiling,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "reversed=true,activated=false,face=wall,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off"
+    },
+    "reversed=true,activated=false,face=wall,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled"
+    },
+    "reversed=true,activated=false,face=wall,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "y": 90
+    },
+    "reversed=true,activated=false,face=wall,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "y": 90
+    },
+    "reversed=true,activated=false,face=wall,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "y": 180
+    },
+    "reversed=true,activated=false,face=wall,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "y": 180
+    },
+    "reversed=true,activated=false,face=wall,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "y": 270
+    },
+    "reversed=true,activated=false,face=wall,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "y": 270
+    },
+    "reversed=true,activated=false,face=floor,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=true,activated=false,face=floor,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=true,activated=false,face=floor,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=true,activated=false,face=floor,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=true,activated=false,face=floor,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=true,activated=false,face=floor,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=true,activated=false,face=floor,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=true,activated=false,face=floor,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=true,activated=false,face=ceiling,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=true,activated=false,face=ceiling,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=true,activated=false,face=ceiling,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=true,activated=false,face=ceiling,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=true,activated=false,face=ceiling,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=true,activated=false,face=ceiling,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=true,activated=false,face=ceiling,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_off",
+      "x": 90,
+      "y": 270
+    },
+    "reversed=true,activated=false,face=ceiling,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 270
+    },
+    "reversed=true,activated=true,face=wall,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on"
+    },
+    "reversed=true,activated=true,face=wall,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled"
+    },
+    "reversed=true,activated=true,face=wall,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "y": 90
+    },
+    "reversed=true,activated=true,face=wall,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "y": 90
+    },
+    "reversed=true,activated=true,face=wall,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "y": 180
+    },
+    "reversed=true,activated=true,face=wall,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "y": 180
+    },
+    "reversed=true,activated=true,face=wall,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "y": 270
+    },
+    "reversed=true,activated=true,face=wall,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "y": 270
+    },
+    "reversed=true,activated=true,face=floor,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=true,activated=true,face=floor,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 0
+    },
+    "reversed=true,activated=true,face=floor,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=true,activated=true,face=floor,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 90
+    },
+    "reversed=true,activated=true,face=floor,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=true,activated=true,face=floor,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 180
+    },
+    "reversed=true,activated=true,face=floor,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=true,activated=true,face=floor,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 270,
+      "y": 270
+    },
+    "reversed=true,activated=true,face=ceiling,facing=south,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=true,activated=true,face=ceiling,facing=south,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 0
+    },
+    "reversed=true,activated=true,face=ceiling,facing=west,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=true,activated=true,face=ceiling,facing=west,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 90
+    },
+    "reversed=true,activated=true,face=ceiling,facing=north,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=true,activated=true,face=ceiling,facing=north,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 180
+    },
+    "reversed=true,activated=true,face=ceiling,facing=east,disabled=false": {
+      "model": "portalmod:block/antline_indicator_reversed_on",
+      "x": 90,
+      "y": 270
+    },
+    "reversed=true,activated=true,face=ceiling,facing=east,disabled=true": {
+      "model": "glacier:block/disabled/antline_indicator_reversed_disabled",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

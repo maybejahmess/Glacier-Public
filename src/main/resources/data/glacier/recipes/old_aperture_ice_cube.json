@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IVI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:ice"
+    },
+    "V": {
+      "item": "portalmod:vintage_cube"
+    }
+  },
+  "result": {
+    "item": "glacier:old_aperture_ice_cube"
+  }
+}

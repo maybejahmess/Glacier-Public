@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao",
+  "textures": {
+    "left": "glacier:block/matter_inquisition_field_field_bottom_left",
+    "right": "glacier:block/matter_inquisition_field_field_bottom_left"
+  }
+}

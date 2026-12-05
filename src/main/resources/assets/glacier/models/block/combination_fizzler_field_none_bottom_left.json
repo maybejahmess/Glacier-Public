@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao",
+  "textures": {
+    "left": "glacier:block/combination_fizzler_field_bottom_left",
+    "right": "glacier:block/combination_fizzler_field_bottom_left"
+  }
+}

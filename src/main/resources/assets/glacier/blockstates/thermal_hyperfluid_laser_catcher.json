@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=east,enabled=true": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=east,enabled=false": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=north,enabled=true": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=north,enabled=false": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=south,enabled=true": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=south,enabled=false": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=west,enabled=true": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=west,enabled=false": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=up,enabled=true": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=up,enabled=false": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=down,enabled=true": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    },
+    "facing=down,enabled=false": {
+      "model": "glacier:block/thermal_hyperfluid_laser_catcher_empty"
+    }
+  }
+}

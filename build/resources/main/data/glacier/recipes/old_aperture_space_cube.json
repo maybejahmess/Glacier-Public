@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EVE",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:end_stone"
+    },
+    "V": {
+      "item": "portalmod:vintage_cube"
+    }
+  },
+  "result": {
+    "item": "glacier:old_aperture_space_cube"
+  }
+}

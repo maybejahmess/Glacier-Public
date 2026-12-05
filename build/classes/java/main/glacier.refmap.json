@@ -1,0 +1,518 @@
+{
+  "mappings": {
+    "net/portalmod/mixin/glacier/PortalModHeldReleaseDistanceMixin": {
+      "distanceTo(Lnet/minecraft/util/math/vector/Vector3d;)D": "Lnet/minecraft/util/math/vector/Vector3d;func_72438_d(Lnet/minecraft/util/math/vector/Vector3d;)D"
+    },
+    "net/portalmod/mixin/glacier/CubeHeadCollisionPoseMixin": {
+      "canEnterPose(Lnet/minecraft/entity/Pose;)Z": "Lnet/minecraft/entity/Entity;func_213298_c(Lnet/minecraft/entity/Pose;)Z"
+    },
+    "net/portalmod/mixin/glacier/LaserElementAntlineSupportCleanupMixin": {
+      "onRemove": "Lnet/minecraft/block/AbstractBlock;func_196243_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Z)V"
+    },
+    "net/portalmod/mixin/glacier/ServerWorldFastFieldEntityContinuityMixin": {
+      "tickPassenger(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217459_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V",
+      "tickNonPassenger(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217479_a(Lnet/minecraft/entity/Entity;)V"
+    },
+    "net/portalmod/mixin/glacier/CubeModelCollisionPushMixin": {
+      "push(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/entity/Entity;func_70108_f(Lnet/minecraft/entity/Entity;)V"
+    },
+    "net/portalmod/mixin/glacier/client/TestElementDisabledModelLookupMixin": {
+      "getBlockModel(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;": "Lnet/minecraft/client/renderer/BlockModelShapes;func_178125_b(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;"
+    },
+    "net/portalmod/mixin/glacier/PlayerModelCubeLandingMixin": {
+      "tick": "Lnet/minecraft/entity/player/PlayerEntity;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/client/ModelCubeVanillaHitboxRenderMixin": {
+      "renderHitbox(Lcom/mojang/blaze3d/matrix/MatrixStack;Lcom/mojang/blaze3d/vertex/IVertexBuilder;Lnet/minecraft/entity/Entity;F)V": "Lnet/minecraft/client/renderer/entity/EntityRendererManager;func_229093_a_(Lcom/mojang/blaze3d/matrix/MatrixStack;Lcom/mojang/blaze3d/vertex/IVertexBuilder;Lnet/minecraft/entity/Entity;F)V"
+    },
+    "net/portalmod/mixin/glacier/TriggerNoLightMixin": {
+      "getLightEmission": "Lnet/minecraft/block/AbstractBlock$AbstractBlockState;func_185906_d()I"
+    },
+    "net/portalmod/mixin/glacier/ManagedBlockItemWaterloggingMixin": {
+      "getPlacementState": "Lnet/minecraft/item/BlockItem;func_195945_b(Lnet/minecraft/item/BlockItemUseContext;)Lnet/minecraft/block/BlockState;"
+    },
+    "net/portalmod/mixin/glacier/client/ItemStackLaserSearchAliasMixin": {
+      "getTooltipLines(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/client/util/ITooltipFlag;)Ljava/util/List;": "Lnet/minecraft/item/ItemStack;func_82840_a(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/client/util/ITooltipFlag;)Ljava/util/List;"
+    },
+    "net/portalmod/mixin/glacier/CubeDropperDisabledMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/cubedropper/CubeDropperTileEntity;func_73660_a()V"
+    },
+    "net/portalmod/mixin/glacier/CubeIcePickBehaviorMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/client/LivingRendererSendificatorFadeMixin": {
+      "getRenderType": "Lnet/minecraft/client/renderer/entity/LivingRenderer;func_230496_a_(Lnet/minecraft/entity/LivingEntity;ZZZ)Lnet/minecraft/client/renderer/RenderType;"
+    },
+    "net/portalmod/mixins/entity/LivingEntityMixin": {
+      "aiStep": "Lnet/minecraft/entity/LivingEntity;func_70636_d()V",
+      "Lnet/minecraft/entity/Entity;checkFallDamage(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V": "Lnet/minecraft/entity/Entity;func_184231_a(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V",
+      "Lnet/minecraft/entity/LivingEntity;setPos(DDD)V": "Lnet/minecraft/entity/LivingEntity;func_70107_b(DDD)V",
+      "tick": "Lnet/minecraft/entity/LivingEntity;func_70071_h_()V",
+      "baseTick": "Lnet/minecraft/entity/LivingEntity;func_70030_z()V",
+      "Lnet/minecraft/entity/LivingEntity;handleRelativeFrictionAndCalculateMovement(Lnet/minecraft/util/math/vector/Vector3d;F)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/LivingEntity;func_233633_a_(Lnet/minecraft/util/math/vector/Vector3d;F)Lnet/minecraft/util/math/vector/Vector3d;",
+      "Lnet/minecraft/entity/LivingEntity;isInWall()Z": "Lnet/minecraft/entity/LivingEntity;func_70094_T()Z",
+      "checkFallDamage": "Lnet/minecraft/entity/LivingEntity;func_184231_a(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V",
+      "Lnet/minecraft/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/entity/LivingEntity;func_213293_j(DDD)V",
+      "Lnet/minecraft/entity/LivingEntity;getFluidJumpThreshold()D": "Lnet/minecraft/entity/LivingEntity;func_233579_cu_()D",
+      "travel(Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/LivingEntity;func_213352_e(Lnet/minecraft/util/math/vector/Vector3d;)V",
+      "Lnet/minecraft/world/World;getFluidState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/fluid/FluidState;": "Lnet/minecraft/world/World;func_204610_c(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/fluid/FluidState;",
+      "canSee": "Lnet/minecraft/entity/LivingEntity;func_70685_l(Lnet/minecraft/entity/Entity;)Z",
+      "travel": "Lnet/minecraft/entity/LivingEntity;func_213352_e(Lnet/minecraft/util/math/vector/Vector3d;)V",
+      "tick()V": "Lnet/minecraft/entity/LivingEntity;func_70071_h_()V",
+      "Lnet/minecraft/entity/LivingEntity;stopRiding()V": "Lnet/minecraft/entity/LivingEntity;func_184210_p()V",
+      "hurt": "Lnet/minecraft/entity/LivingEntity;func_70097_a(Lnet/minecraft/util/DamageSource;F)Z",
+      "Lnet/minecraft/world/World;broadcastEntityEvent(Lnet/minecraft/entity/Entity;B)V": "Lnet/minecraft/world/World;func_72960_a(Lnet/minecraft/entity/Entity;B)V"
+    },
+    "net/portalmod/mixin/glacier/OrbitRiderCrouchPoseMixin": {
+      "canEnterPose(Lnet/minecraft/entity/Pose;)Z": "Lnet/minecraft/entity/Entity;func_213298_c(Lnet/minecraft/entity/Pose;)Z",
+      "setPose(Lnet/minecraft/entity/Pose;)V": "Lnet/minecraft/entity/Entity;func_213301_b(Lnet/minecraft/entity/Pose;)V"
+    },
+    "net/portalmod/mixin/glacier/TestElementCubeDisableStateMixin": {
+      "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundNBT;)V": "Lnet/portalmod/common/entities/TestElementEntity;func_70037_a(Lnet/minecraft/nbt/CompoundNBT;)V",
+      "defineSynchedData()V": "Lnet/portalmod/common/entities/TestElementEntity;func_70088_a()V",
+      "addAdditionalSaveData(Lnet/minecraft/nbt/CompoundNBT;)V": "Lnet/portalmod/common/entities/TestElementEntity;func_213281_b(Lnet/minecraft/nbt/CompoundNBT;)V"
+    },
+    "net/portalmod/mixin/glacier/client/EntityRendererClipbrushLightingMixin": {
+      "getPackedLightCoords(Lnet/minecraft/entity/Entity;F)I": "Lnet/minecraft/client/renderer/entity/EntityRenderer;func_229100_c_(Lnet/minecraft/entity/Entity;F)I"
+    },
+    "net/portalmod/mixin/glacier/ClipbrushProjectileTraceMixin": {
+      "getHitResult(Lnet/minecraft/entity/Entity;Ljava/util/function/Predicate;)Lnet/minecraft/util/math/RayTraceResult;": "Lnet/minecraft/entity/projectile/ProjectileHelper;func_234618_a_(Lnet/minecraft/entity/Entity;Ljava/util/function/Predicate;)Lnet/minecraft/util/math/RayTraceResult;"
+    },
+    "net/portalmod/mixin/glacier/ManagedWaterloggedLegacyStateMixin": {
+      "readBlockState": "Lnet/minecraft/nbt/NBTUtil;func_190008_d(Lnet/minecraft/nbt/CompoundNBT;)Lnet/minecraft/block/BlockState;"
+    },
+    "net/portalmod/mixin/glacier/CubeDamageGameRuleMixin": {
+      "Lnet/minecraft/util/CombatTracker;recordDamage(Lnet/minecraft/util/DamageSource;FF)V": "Lnet/minecraft/util/CombatTracker;func_94547_a(Lnet/minecraft/util/DamageSource;FF)V",
+      "tick": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V",
+      "Lnet/minecraft/entity/Entity;hurt(Lnet/minecraft/util/DamageSource;F)Z": "Lnet/minecraft/entity/Entity;func_70097_a(Lnet/minecraft/util/DamageSource;F)Z"
+    },
+    "net/portalmod/mixin/glacier/ServerWorldCubeDisableLockMixin": {
+      "tickPassenger(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217459_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V",
+      "tickNonPassenger(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217479_a(Lnet/minecraft/entity/Entity;)V"
+    },
+    "net/portalmod/mixin/glacier/client/OrbitRiderPlatformPacketPreMoveMixin": {
+      "handleTeleportEntity": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147275_a(Lnet/minecraft/network/play/server/SEntityTeleportPacket;)V",
+      "handleMoveEntity": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147259_a(Lnet/minecraft/network/play/server/SEntityPacket;)V",
+      "Lnet/minecraft/entity/Entity;lerpTo(DDDFFIZ)V": "Lnet/minecraft/entity/Entity;func_180426_a(DDDFFIZ)V"
+    },
+    "net/portalmod/mixin/glacier/client/OrbitRiderNonDownPlatformTickCarryMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/client/FaithPlateTERHammerSelectionMixin": {
+      "Lnet/minecraft/item/ItemStack;getItem()Lnet/minecraft/item/Item;": "Lnet/minecraft/item/ItemStack;func_77973_b()Lnet/minecraft/item/Item;"
+    },
+    "net/portalmod/mixin/glacier/ClipbrushSneakEdgeMixin": {
+      "maybeBackOffFromEdge(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/player/PlayerEntity;func_225514_a_(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;"
+    },
+    "net/portalmod/mixin/glacier/CubeDisableLockMixin": {
+      "isPushable()Z": "Lnet/portalmod/common/sorted/cube/Cube;func_70104_M()Z"
+    },
+    "net/portalmod/mixin/glacier/ManagedWaterloggedFluidMixin": {
+      "getFluidState": "Lnet/minecraft/block/AbstractBlock;func_204507_t(Lnet/minecraft/block/BlockState;)Lnet/minecraft/fluid/FluidState;",
+      "updateShape": "Lnet/minecraft/block/AbstractBlock;func_196271_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/util/Direction;Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IWorld;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState;"
+    },
+    "net/portalmod/mixin/glacier/AntlineDecoderDisabledMixin": {
+      "getSignal(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I": "Lnet/portalmod/common/sorted/antline/indicator/AntlineDecoderBlock;func_180656_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I",
+      "getDirectSignal(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I": "Lnet/portalmod/common/sorted/antline/indicator/AntlineDecoderBlock;func_176211_b(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I"
+    },
+    "net/portalmod/mixin/glacier/CubeModelLegacyCollisionGateMixin": {
+      "canCollideWith(Lnet/minecraft/entity/Entity;)Z": "Lnet/portalmod/common/sorted/cube/Cube;func_241849_j(Lnet/minecraft/entity/Entity;)Z"
+    },
+    "net/portalmod/mixin/glacier/ClipbrushAirResistanceMixin": {
+      "travel(Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/LivingEntity;func_213352_e(Lnet/minecraft/util/math/vector/Vector3d;)V",
+      "Lnet/minecraft/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/entity/LivingEntity;func_213293_j(DDD)V"
+    },
+    "net/portalmod/mixin/glacier/ManagedWaterloggedWorldSetBlockMixin": {
+      "setBlock(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;I)Z": "Lnet/minecraft/world/World;func_180501_a(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;I)Z"
+    },
+    "net/portalmod/mixin/glacier/CubeIcePickZeroGravityMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/ManagedWaterloggedDefaultStateMixin": {
+      "registerDefaultState": "Lnet/minecraft/block/Block;func_180632_j(Lnet/minecraft/block/BlockState;)V"
+    },
+    "net/portalmod/mixin/glacier/CubeAdhesionGelMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/client/ClientWorldCubeDisableLockMixin": {
+      "tickPassenger(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/client/world/ClientWorld;func_217420_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V",
+      "tickNonPassenger(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/client/world/ClientWorld;func_217418_a(Lnet/minecraft/entity/Entity;)V"
+    },
+    "net/portalmod/mixin/glacier/client/CommonEventsHammerTriggerSelectionMixin": {
+      "Lnet/minecraft/entity/player/PlayerInventory;getSelected()Lnet/minecraft/item/ItemStack;": "Lnet/minecraft/entity/player/PlayerInventory;func_70448_g()Lnet/minecraft/item/ItemStack;"
+    },
+    "net/portalmod/mixin/glacier/GravityModEntityCollisionStreamMixin": {
+      "Lnet/minecraft/world/World;getEntityCollisions(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;": "Lnet/minecraft/world/World;func_230318_c_(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;"
+    },
+    "net/portalmod/mixin/glacier/client/TestElementEntityRendererClipbrushLightingMixin": {
+      "Lnet/minecraft/client/renderer/LightTexture;pack(II)I": "Lnet/minecraft/client/renderer/LightTexture;func_228451_a_(II)I"
+    },
+    "net/portalmod/mixin/glacier/SuperButtonIcePickIgnoreMixin": {
+      "Lnet/minecraft/world/World;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;": "Lnet/minecraft/world/World;func_175647_a(Ljava/lang/Class;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;"
+    },
+    "net/portalmod/mixin/glacier/PortalModAdditionalCubeCollisionFilterMixin": {
+      "collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+    },
+    "net/portalmod/mixin/glacier/PortalModCubeCollisionShapeFilterMixin": {
+      "collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+    },
+    "net/portalmod/mixin/glacier/WaterCubeGravityWorldQueryMixin": {
+      "getEntities(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;": "Lnet/minecraft/world/World;func_175674_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;"
+    },
+    "net/portalmod/mixin/glacier/CubeDamageCombatTrackerSafetyMixin": {
+      "recordDamage(Lnet/minecraft/util/DamageSource;FF)V": "Lnet/minecraft/util/CombatTracker;func_94547_a(Lnet/minecraft/util/DamageSource;FF)V"
+    },
+    "net/portalmod/mixin/glacier/EntityCubeLavaFireMixin": {
+      "setSecondsOnFire(I)V": "Lnet/minecraft/entity/Entity;func_70015_d(I)V",
+      "isOnFire()Z": "Lnet/minecraft/entity/Entity;func_70027_ad()Z"
+    },
+    "net/portalmod/mixin/glacier/CubeDisableEntityPushMixin": {
+      "push(DDD)V": "Lnet/minecraft/entity/Entity;func_70024_g(DDD)V",
+      "push(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/entity/Entity;func_70108_f(Lnet/minecraft/entity/Entity;)V"
+    },
+    "net/portalmod/mixin/glacier/OrbitRiderSneakEdgeMixin": {
+      "maybeBackOffFromEdge(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/player/PlayerEntity;func_225514_a_(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;"
+    },
+    "net/portalmod/mixin/glacier/OrbitRiderMovementCollisionScopeMixin": {
+      "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V"
+    },
+    "net/portalmod/mixin/glacier/AdhesionGelMovementClampMixin": {
+      "maybeBackOffFromEdge(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/player/PlayerEntity;func_225514_a_(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;"
+    },
+    "net/portalmod/mixin/glacier/client/IndicatorFizzlerIconConfigMixin": {
+      "getBlockModel(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;": "Lnet/minecraft/client/renderer/BlockModelShapes;func_178125_b(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;"
+    },
+    "net/portalmod/mixin/glacier/CollisionTaggedCubeBoundingBoxMixin": {
+      "getBoundingBox()Lnet/minecraft/util/math/AxisAlignedBB;": "Lnet/minecraft/entity/Entity;func_174813_aQ()Lnet/minecraft/util/math/AxisAlignedBB;"
+    },
+    "net/portalmod/mixin/glacier/ModelCubeMovementClipMixin": {
+      "Lnet/minecraft/world/World;getEntityCollisions(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;": "Lnet/minecraft/world/World;func_230318_c_(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;",
+      "collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;",
+      "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V"
+    },
+    "net/portalmod/mixin/glacier/ClipbrushArrowBoundaryMixin": {
+      "shouldFall()Z": "Lnet/minecraft/entity/projectile/AbstractArrowEntity;func_234593_u_()Z",
+      "Lnet/minecraft/world/World;clip(Lnet/minecraft/util/math/RayTraceContext;)Lnet/minecraft/util/math/BlockRayTraceResult;": "Lnet/minecraft/world/World;func_217299_a(Lnet/minecraft/util/math/RayTraceContext;)Lnet/minecraft/util/math/BlockRayTraceResult;",
+      "tick()V": "Lnet/minecraft/entity/projectile/AbstractArrowEntity;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/WaterCubePassThroughBlockStateMixin": {
+      "getCollisionShape(Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/shapes/ISelectionContext;)Lnet/minecraft/util/math/shapes/VoxelShape;": "Lnet/minecraft/block/AbstractBlock$AbstractBlockState;func_215685_b(Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/shapes/ISelectionContext;)Lnet/minecraft/util/math/shapes/VoxelShape;"
+    },
+    "net/portalmod/mixin/glacier/client/OrbitRiderPlatformActualMoveMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/client/WorldRendererClipbrushLightingMixin": {
+      "getLightColor(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)I": "Lnet/minecraft/client/renderer/WorldRenderer;func_228420_a_(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)I",
+      "getLightColor(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/util/math/BlockPos;)I": "Lnet/minecraft/client/renderer/WorldRenderer;func_228421_a_(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/util/math/BlockPos;)I"
+    },
+    "net/portalmod/mixin/glacier/CubeDamageEntitySafetyMixin": {
+      "hurt(Lnet/minecraft/util/DamageSource;F)Z": "Lnet/minecraft/entity/LivingEntity;func_70097_a(Lnet/minecraft/util/DamageSource;F)Z"
+    },
+    "net/portalmod/mixin/glacier/OrbitCubeRiderCrowdPushMixin": {
+      "Lnet/portalmod/common/sorted/cube/Cube;push(Lnet/minecraft/entity/Entity;)V": "Lnet/portalmod/common/sorted/cube/Cube;func_70108_f(Lnet/minecraft/entity/Entity;)V",
+      "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/FaithPlateDisabledMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/faithplate/FaithPlateTileEntity;func_73660_a()V"
+    },
+    "net/portalmod/mixin/glacier/EntityCollisionInvoker": {
+      "collide": "func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+    },
+    "net/portalmod/mixin/glacier/WaterCubeMovementCollisionContextMixin": {
+      "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V"
+    },
+    "net/portalmod/mixin/glacier/ChamberDoorDisabledMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/door/ChamberDoorTileEntity;func_73660_a()V"
+    },
+    "net/portalmod/mixins/entity/AbstractMinecartMixin": {
+      "Lnet/minecraft/entity/item/minecart/AbstractMinecartEntity;setPos(DDD)V": "Lnet/minecraft/entity/item/minecart/AbstractMinecartEntity;func_70107_b(DDD)V",
+      "Lnet/minecraft/util/math/MathHelper;floor(D)I": "Lnet/minecraft/util/math/MathHelper;func_76128_c(D)I",
+      "tick": "Lnet/minecraft/entity/item/minecart/AbstractMinecartEntity;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/GravityModelCollisionStateBridgeMixin": {
+      "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V",
+      "Lnet/minecraft/entity/Entity;collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+    },
+    "net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin": {
+      "tick": "Lnet/minecraft/client/particle/Particle;func_189213_a()V"
+    },
+    "net/portalmod/mixin/glacier/PortalModWorldCubeCollisionQueryMixin": {
+      "getEntities(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;": "Lnet/minecraft/world/World;func_175674_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;",
+      "noCollision(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;)Z": "Lnet/minecraft/world/World;func_226665_a__(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;)Z"
+    },
+    "net/portalmod/mixin/glacier/CubeBuoyancyMixin": {
+      "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+    },
+    "net/portalmod/mixin/glacier/PortalModCollisionReaderCubeFilterMixin": {
+      "getEntityCollisions(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;": "Lnet/minecraft/world/ICollisionReader;func_230318_c_(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;"
+    },
+    "net/portalmod/mixin/glacier/client/LaserRelaySupportFaceCullMixin": {
+      "shouldRenderFace(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)Z": "Lnet/minecraft/block/Block;func_176225_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)Z"
+    },
+    "net/portalmod/mixin/glacier/OrbitCubeOwnedCollisionMixin": {
+      "push(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/entity/Entity;func_70108_f(Lnet/minecraft/entity/Entity;)V"
+    },
+    "net/portalmod/mixin/glacier/client/EntityRendererManagerClipbrushLightingMixin": {
+      "getPackedLightCoords": "Lnet/minecraft/client/renderer/entity/EntityRendererManager;func_229085_a_(Lnet/minecraft/entity/Entity;F)I"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "net/portalmod/mixin/glacier/PortalModHeldReleaseDistanceMixin": {
+        "distanceTo(Lnet/minecraft/util/math/vector/Vector3d;)D": "Lnet/minecraft/util/math/vector/Vector3d;func_72438_d(Lnet/minecraft/util/math/vector/Vector3d;)D"
+      },
+      "net/portalmod/mixin/glacier/CubeHeadCollisionPoseMixin": {
+        "canEnterPose(Lnet/minecraft/entity/Pose;)Z": "Lnet/minecraft/entity/Entity;func_213298_c(Lnet/minecraft/entity/Pose;)Z"
+      },
+      "net/portalmod/mixin/glacier/LaserElementAntlineSupportCleanupMixin": {
+        "onRemove": "Lnet/minecraft/block/AbstractBlock;func_196243_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Z)V"
+      },
+      "net/portalmod/mixin/glacier/ServerWorldFastFieldEntityContinuityMixin": {
+        "tickPassenger(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217459_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V",
+        "tickNonPassenger(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217479_a(Lnet/minecraft/entity/Entity;)V"
+      },
+      "net/portalmod/mixin/glacier/CubeModelCollisionPushMixin": {
+        "push(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/entity/Entity;func_70108_f(Lnet/minecraft/entity/Entity;)V"
+      },
+      "net/portalmod/mixin/glacier/client/TestElementDisabledModelLookupMixin": {
+        "getBlockModel(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;": "Lnet/minecraft/client/renderer/BlockModelShapes;func_178125_b(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;"
+      },
+      "net/portalmod/mixin/glacier/PlayerModelCubeLandingMixin": {
+        "tick": "Lnet/minecraft/entity/player/PlayerEntity;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/client/ModelCubeVanillaHitboxRenderMixin": {
+        "renderHitbox(Lcom/mojang/blaze3d/matrix/MatrixStack;Lcom/mojang/blaze3d/vertex/IVertexBuilder;Lnet/minecraft/entity/Entity;F)V": "Lnet/minecraft/client/renderer/entity/EntityRendererManager;func_229093_a_(Lcom/mojang/blaze3d/matrix/MatrixStack;Lcom/mojang/blaze3d/vertex/IVertexBuilder;Lnet/minecraft/entity/Entity;F)V"
+      },
+      "net/portalmod/mixin/glacier/TriggerNoLightMixin": {
+        "getLightEmission": "Lnet/minecraft/block/AbstractBlock$AbstractBlockState;func_185906_d()I"
+      },
+      "net/portalmod/mixin/glacier/ManagedBlockItemWaterloggingMixin": {
+        "getPlacementState": "Lnet/minecraft/item/BlockItem;func_195945_b(Lnet/minecraft/item/BlockItemUseContext;)Lnet/minecraft/block/BlockState;"
+      },
+      "net/portalmod/mixin/glacier/client/ItemStackLaserSearchAliasMixin": {
+        "getTooltipLines(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/client/util/ITooltipFlag;)Ljava/util/List;": "Lnet/minecraft/item/ItemStack;func_82840_a(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/client/util/ITooltipFlag;)Ljava/util/List;"
+      },
+      "net/portalmod/mixin/glacier/CubeDropperDisabledMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/cubedropper/CubeDropperTileEntity;func_73660_a()V"
+      },
+      "net/portalmod/mixin/glacier/CubeIcePickBehaviorMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/client/LivingRendererSendificatorFadeMixin": {
+        "getRenderType": "Lnet/minecraft/client/renderer/entity/LivingRenderer;func_230496_a_(Lnet/minecraft/entity/LivingEntity;ZZZ)Lnet/minecraft/client/renderer/RenderType;"
+      },
+      "net/portalmod/mixins/entity/LivingEntityMixin": {
+        "aiStep": "Lnet/minecraft/entity/LivingEntity;func_70636_d()V",
+        "Lnet/minecraft/entity/Entity;checkFallDamage(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V": "Lnet/minecraft/entity/Entity;func_184231_a(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V",
+        "Lnet/minecraft/entity/LivingEntity;setPos(DDD)V": "Lnet/minecraft/entity/LivingEntity;func_70107_b(DDD)V",
+        "tick": "Lnet/minecraft/entity/LivingEntity;func_70071_h_()V",
+        "baseTick": "Lnet/minecraft/entity/LivingEntity;func_70030_z()V",
+        "Lnet/minecraft/entity/LivingEntity;handleRelativeFrictionAndCalculateMovement(Lnet/minecraft/util/math/vector/Vector3d;F)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/LivingEntity;func_233633_a_(Lnet/minecraft/util/math/vector/Vector3d;F)Lnet/minecraft/util/math/vector/Vector3d;",
+        "Lnet/minecraft/entity/LivingEntity;isInWall()Z": "Lnet/minecraft/entity/LivingEntity;func_70094_T()Z",
+        "checkFallDamage": "Lnet/minecraft/entity/LivingEntity;func_184231_a(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V",
+        "Lnet/minecraft/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/entity/LivingEntity;func_213293_j(DDD)V",
+        "Lnet/minecraft/entity/LivingEntity;getFluidJumpThreshold()D": "Lnet/minecraft/entity/LivingEntity;func_233579_cu_()D",
+        "travel(Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/LivingEntity;func_213352_e(Lnet/minecraft/util/math/vector/Vector3d;)V",
+        "Lnet/minecraft/world/World;getFluidState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/fluid/FluidState;": "Lnet/minecraft/world/World;func_204610_c(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/fluid/FluidState;",
+        "canSee": "Lnet/minecraft/entity/LivingEntity;func_70685_l(Lnet/minecraft/entity/Entity;)Z",
+        "travel": "Lnet/minecraft/entity/LivingEntity;func_213352_e(Lnet/minecraft/util/math/vector/Vector3d;)V",
+        "tick()V": "Lnet/minecraft/entity/LivingEntity;func_70071_h_()V",
+        "Lnet/minecraft/entity/LivingEntity;stopRiding()V": "Lnet/minecraft/entity/LivingEntity;func_184210_p()V",
+        "hurt": "Lnet/minecraft/entity/LivingEntity;func_70097_a(Lnet/minecraft/util/DamageSource;F)Z",
+        "Lnet/minecraft/world/World;broadcastEntityEvent(Lnet/minecraft/entity/Entity;B)V": "Lnet/minecraft/world/World;func_72960_a(Lnet/minecraft/entity/Entity;B)V"
+      },
+      "net/portalmod/mixin/glacier/OrbitRiderCrouchPoseMixin": {
+        "canEnterPose(Lnet/minecraft/entity/Pose;)Z": "Lnet/minecraft/entity/Entity;func_213298_c(Lnet/minecraft/entity/Pose;)Z",
+        "setPose(Lnet/minecraft/entity/Pose;)V": "Lnet/minecraft/entity/Entity;func_213301_b(Lnet/minecraft/entity/Pose;)V"
+      },
+      "net/portalmod/mixin/glacier/TestElementCubeDisableStateMixin": {
+        "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundNBT;)V": "Lnet/portalmod/common/entities/TestElementEntity;func_70037_a(Lnet/minecraft/nbt/CompoundNBT;)V",
+        "defineSynchedData()V": "Lnet/portalmod/common/entities/TestElementEntity;func_70088_a()V",
+        "addAdditionalSaveData(Lnet/minecraft/nbt/CompoundNBT;)V": "Lnet/portalmod/common/entities/TestElementEntity;func_213281_b(Lnet/minecraft/nbt/CompoundNBT;)V"
+      },
+      "net/portalmod/mixin/glacier/client/EntityRendererClipbrushLightingMixin": {
+        "getPackedLightCoords(Lnet/minecraft/entity/Entity;F)I": "Lnet/minecraft/client/renderer/entity/EntityRenderer;func_229100_c_(Lnet/minecraft/entity/Entity;F)I"
+      },
+      "net/portalmod/mixin/glacier/ClipbrushProjectileTraceMixin": {
+        "getHitResult(Lnet/minecraft/entity/Entity;Ljava/util/function/Predicate;)Lnet/minecraft/util/math/RayTraceResult;": "Lnet/minecraft/entity/projectile/ProjectileHelper;func_234618_a_(Lnet/minecraft/entity/Entity;Ljava/util/function/Predicate;)Lnet/minecraft/util/math/RayTraceResult;"
+      },
+      "net/portalmod/mixin/glacier/ManagedWaterloggedLegacyStateMixin": {
+        "readBlockState": "Lnet/minecraft/nbt/NBTUtil;func_190008_d(Lnet/minecraft/nbt/CompoundNBT;)Lnet/minecraft/block/BlockState;"
+      },
+      "net/portalmod/mixin/glacier/CubeDamageGameRuleMixin": {
+        "Lnet/minecraft/util/CombatTracker;recordDamage(Lnet/minecraft/util/DamageSource;FF)V": "Lnet/minecraft/util/CombatTracker;func_94547_a(Lnet/minecraft/util/DamageSource;FF)V",
+        "tick": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V",
+        "Lnet/minecraft/entity/Entity;hurt(Lnet/minecraft/util/DamageSource;F)Z": "Lnet/minecraft/entity/Entity;func_70097_a(Lnet/minecraft/util/DamageSource;F)Z"
+      },
+      "net/portalmod/mixin/glacier/ServerWorldCubeDisableLockMixin": {
+        "tickPassenger(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217459_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V",
+        "tickNonPassenger(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/world/server/ServerWorld;func_217479_a(Lnet/minecraft/entity/Entity;)V"
+      },
+      "net/portalmod/mixin/glacier/client/OrbitRiderPlatformPacketPreMoveMixin": {
+        "handleTeleportEntity": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147275_a(Lnet/minecraft/network/play/server/SEntityTeleportPacket;)V",
+        "handleMoveEntity": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147259_a(Lnet/minecraft/network/play/server/SEntityPacket;)V",
+        "Lnet/minecraft/entity/Entity;lerpTo(DDDFFIZ)V": "Lnet/minecraft/entity/Entity;func_180426_a(DDDFFIZ)V"
+      },
+      "net/portalmod/mixin/glacier/client/OrbitRiderNonDownPlatformTickCarryMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/client/FaithPlateTERHammerSelectionMixin": {
+        "Lnet/minecraft/item/ItemStack;getItem()Lnet/minecraft/item/Item;": "Lnet/minecraft/item/ItemStack;func_77973_b()Lnet/minecraft/item/Item;"
+      },
+      "net/portalmod/mixin/glacier/ClipbrushSneakEdgeMixin": {
+        "maybeBackOffFromEdge(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/player/PlayerEntity;func_225514_a_(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;"
+      },
+      "net/portalmod/mixin/glacier/CubeDisableLockMixin": {
+        "isPushable()Z": "Lnet/portalmod/common/sorted/cube/Cube;func_70104_M()Z"
+      },
+      "net/portalmod/mixin/glacier/ManagedWaterloggedFluidMixin": {
+        "getFluidState": "Lnet/minecraft/block/AbstractBlock;func_204507_t(Lnet/minecraft/block/BlockState;)Lnet/minecraft/fluid/FluidState;",
+        "updateShape": "Lnet/minecraft/block/AbstractBlock;func_196271_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/util/Direction;Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IWorld;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState;"
+      },
+      "net/portalmod/mixin/glacier/AntlineDecoderDisabledMixin": {
+        "getSignal(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I": "Lnet/portalmod/common/sorted/antline/indicator/AntlineDecoderBlock;func_180656_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I",
+        "getDirectSignal(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I": "Lnet/portalmod/common/sorted/antline/indicator/AntlineDecoderBlock;func_176211_b(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)I"
+      },
+      "net/portalmod/mixin/glacier/CubeModelLegacyCollisionGateMixin": {
+        "canCollideWith(Lnet/minecraft/entity/Entity;)Z": "Lnet/portalmod/common/sorted/cube/Cube;func_241849_j(Lnet/minecraft/entity/Entity;)Z"
+      },
+      "net/portalmod/mixin/glacier/ClipbrushAirResistanceMixin": {
+        "travel(Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/LivingEntity;func_213352_e(Lnet/minecraft/util/math/vector/Vector3d;)V",
+        "Lnet/minecraft/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/entity/LivingEntity;func_213293_j(DDD)V"
+      },
+      "net/portalmod/mixin/glacier/ManagedWaterloggedWorldSetBlockMixin": {
+        "setBlock(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;I)Z": "Lnet/minecraft/world/World;func_180501_a(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;I)Z"
+      },
+      "net/portalmod/mixin/glacier/CubeIcePickZeroGravityMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/ManagedWaterloggedDefaultStateMixin": {
+        "registerDefaultState": "Lnet/minecraft/block/Block;func_180632_j(Lnet/minecraft/block/BlockState;)V"
+      },
+      "net/portalmod/mixin/glacier/CubeAdhesionGelMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/client/ClientWorldCubeDisableLockMixin": {
+        "tickPassenger(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/client/world/ClientWorld;func_217420_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)V",
+        "tickNonPassenger(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/client/world/ClientWorld;func_217418_a(Lnet/minecraft/entity/Entity;)V"
+      },
+      "net/portalmod/mixin/glacier/client/CommonEventsHammerTriggerSelectionMixin": {
+        "Lnet/minecraft/entity/player/PlayerInventory;getSelected()Lnet/minecraft/item/ItemStack;": "Lnet/minecraft/entity/player/PlayerInventory;func_70448_g()Lnet/minecraft/item/ItemStack;"
+      },
+      "net/portalmod/mixin/glacier/GravityModEntityCollisionStreamMixin": {
+        "Lnet/minecraft/world/World;getEntityCollisions(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;": "Lnet/minecraft/world/World;func_230318_c_(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;"
+      },
+      "net/portalmod/mixin/glacier/client/TestElementEntityRendererClipbrushLightingMixin": {
+        "Lnet/minecraft/client/renderer/LightTexture;pack(II)I": "Lnet/minecraft/client/renderer/LightTexture;func_228451_a_(II)I"
+      },
+      "net/portalmod/mixin/glacier/SuperButtonIcePickIgnoreMixin": {
+        "Lnet/minecraft/world/World;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;": "Lnet/minecraft/world/World;func_175647_a(Ljava/lang/Class;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;"
+      },
+      "net/portalmod/mixin/glacier/PortalModAdditionalCubeCollisionFilterMixin": {
+        "collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+      },
+      "net/portalmod/mixin/glacier/PortalModCubeCollisionShapeFilterMixin": {
+        "collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+      },
+      "net/portalmod/mixin/glacier/WaterCubeGravityWorldQueryMixin": {
+        "getEntities(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;": "Lnet/minecraft/world/World;func_175674_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;"
+      },
+      "net/portalmod/mixin/glacier/CubeDamageCombatTrackerSafetyMixin": {
+        "recordDamage(Lnet/minecraft/util/DamageSource;FF)V": "Lnet/minecraft/util/CombatTracker;func_94547_a(Lnet/minecraft/util/DamageSource;FF)V"
+      },
+      "net/portalmod/mixin/glacier/EntityCubeLavaFireMixin": {
+        "setSecondsOnFire(I)V": "Lnet/minecraft/entity/Entity;func_70015_d(I)V",
+        "isOnFire()Z": "Lnet/minecraft/entity/Entity;func_70027_ad()Z"
+      },
+      "net/portalmod/mixin/glacier/CubeDisableEntityPushMixin": {
+        "push(DDD)V": "Lnet/minecraft/entity/Entity;func_70024_g(DDD)V",
+        "push(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/entity/Entity;func_70108_f(Lnet/minecraft/entity/Entity;)V"
+      },
+      "net/portalmod/mixin/glacier/OrbitRiderSneakEdgeMixin": {
+        "maybeBackOffFromEdge(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/player/PlayerEntity;func_225514_a_(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;"
+      },
+      "net/portalmod/mixin/glacier/OrbitRiderMovementCollisionScopeMixin": {
+        "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V"
+      },
+      "net/portalmod/mixin/glacier/AdhesionGelMovementClampMixin": {
+        "maybeBackOffFromEdge(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/player/PlayerEntity;func_225514_a_(Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/entity/MoverType;)Lnet/minecraft/util/math/vector/Vector3d;"
+      },
+      "net/portalmod/mixin/glacier/client/IndicatorFizzlerIconConfigMixin": {
+        "getBlockModel(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;": "Lnet/minecraft/client/renderer/BlockModelShapes;func_178125_b(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/renderer/model/IBakedModel;"
+      },
+      "net/portalmod/mixin/glacier/CollisionTaggedCubeBoundingBoxMixin": {
+        "getBoundingBox()Lnet/minecraft/util/math/AxisAlignedBB;": "Lnet/minecraft/entity/Entity;func_174813_aQ()Lnet/minecraft/util/math/AxisAlignedBB;"
+      },
+      "net/portalmod/mixin/glacier/ModelCubeMovementClipMixin": {
+        "Lnet/minecraft/world/World;getEntityCollisions(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;": "Lnet/minecraft/world/World;func_230318_c_(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;",
+        "collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;",
+        "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V"
+      },
+      "net/portalmod/mixin/glacier/ClipbrushArrowBoundaryMixin": {
+        "shouldFall()Z": "Lnet/minecraft/entity/projectile/AbstractArrowEntity;func_234593_u_()Z",
+        "Lnet/minecraft/world/World;clip(Lnet/minecraft/util/math/RayTraceContext;)Lnet/minecraft/util/math/BlockRayTraceResult;": "Lnet/minecraft/world/World;func_217299_a(Lnet/minecraft/util/math/RayTraceContext;)Lnet/minecraft/util/math/BlockRayTraceResult;",
+        "tick()V": "Lnet/minecraft/entity/projectile/AbstractArrowEntity;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/WaterCubePassThroughBlockStateMixin": {
+        "getCollisionShape(Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/shapes/ISelectionContext;)Lnet/minecraft/util/math/shapes/VoxelShape;": "Lnet/minecraft/block/AbstractBlock$AbstractBlockState;func_215685_b(Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/shapes/ISelectionContext;)Lnet/minecraft/util/math/shapes/VoxelShape;"
+      },
+      "net/portalmod/mixin/glacier/client/OrbitRiderPlatformActualMoveMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/client/WorldRendererClipbrushLightingMixin": {
+        "getLightColor(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)I": "Lnet/minecraft/client/renderer/WorldRenderer;func_228420_a_(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)I",
+        "getLightColor(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/util/math/BlockPos;)I": "Lnet/minecraft/client/renderer/WorldRenderer;func_228421_a_(Lnet/minecraft/world/IBlockDisplayReader;Lnet/minecraft/util/math/BlockPos;)I"
+      },
+      "net/portalmod/mixin/glacier/CubeDamageEntitySafetyMixin": {
+        "hurt(Lnet/minecraft/util/DamageSource;F)Z": "Lnet/minecraft/entity/LivingEntity;func_70097_a(Lnet/minecraft/util/DamageSource;F)Z"
+      },
+      "net/portalmod/mixin/glacier/OrbitCubeRiderCrowdPushMixin": {
+        "Lnet/portalmod/common/sorted/cube/Cube;push(Lnet/minecraft/entity/Entity;)V": "Lnet/portalmod/common/sorted/cube/Cube;func_70108_f(Lnet/minecraft/entity/Entity;)V",
+        "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/FaithPlateDisabledMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/faithplate/FaithPlateTileEntity;func_73660_a()V"
+      },
+      "net/portalmod/mixin/glacier/EntityCollisionInvoker": {
+        "collide": "func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+      },
+      "net/portalmod/mixin/glacier/WaterCubeMovementCollisionContextMixin": {
+        "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V"
+      },
+      "net/portalmod/mixin/glacier/ChamberDoorDisabledMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/door/ChamberDoorTileEntity;func_73660_a()V"
+      },
+      "net/portalmod/mixins/entity/AbstractMinecartMixin": {
+        "Lnet/minecraft/entity/item/minecart/AbstractMinecartEntity;setPos(DDD)V": "Lnet/minecraft/entity/item/minecart/AbstractMinecartEntity;func_70107_b(DDD)V",
+        "Lnet/minecraft/util/math/MathHelper;floor(D)I": "Lnet/minecraft/util/math/MathHelper;func_76128_c(D)I",
+        "tick": "Lnet/minecraft/entity/item/minecart/AbstractMinecartEntity;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/GravityModelCollisionStateBridgeMixin": {
+        "move(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V": "Lnet/minecraft/entity/Entity;func_213315_a(Lnet/minecraft/entity/MoverType;Lnet/minecraft/util/math/vector/Vector3d;)V",
+        "Lnet/minecraft/entity/Entity;collide(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;": "Lnet/minecraft/entity/Entity;func_213306_e(Lnet/minecraft/util/math/vector/Vector3d;)Lnet/minecraft/util/math/vector/Vector3d;"
+      },
+      "net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin": {
+        "tick": "Lnet/minecraft/client/particle/Particle;func_189213_a()V"
+      },
+      "net/portalmod/mixin/glacier/PortalModWorldCubeCollisionQueryMixin": {
+        "getEntities(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;": "Lnet/minecraft/world/World;func_175674_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/List;",
+        "noCollision(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;)Z": "Lnet/minecraft/world/World;func_226665_a__(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;)Z"
+      },
+      "net/portalmod/mixin/glacier/CubeBuoyancyMixin": {
+        "tick()V": "Lnet/portalmod/common/sorted/cube/Cube;func_70071_h_()V"
+      },
+      "net/portalmod/mixin/glacier/PortalModCollisionReaderCubeFilterMixin": {
+        "getEntityCollisions(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;": "Lnet/minecraft/world/ICollisionReader;func_230318_c_(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;Ljava/util/function/Predicate;)Ljava/util/stream/Stream;"
+      },
+      "net/portalmod/mixin/glacier/client/LaserRelaySupportFaceCullMixin": {
+        "shouldRenderFace(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)Z": "Lnet/minecraft/block/Block;func_176225_a(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/Direction;)Z"
+      },
+      "net/portalmod/mixin/glacier/OrbitCubeOwnedCollisionMixin": {
+        "push(Lnet/minecraft/entity/Entity;)V": "Lnet/minecraft/entity/Entity;func_70108_f(Lnet/minecraft/entity/Entity;)V"
+      },
+      "net/portalmod/mixin/glacier/client/EntityRendererManagerClipbrushLightingMixin": {
+        "getPackedLightCoords": "Lnet/minecraft/client/renderer/entity/EntityRendererManager;func_229085_a_(Lnet/minecraft/entity/Entity;F)I"
+      }
+    }
+  }
+}

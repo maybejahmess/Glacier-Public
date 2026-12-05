@@ -1,0 +1,51 @@
+{
+  "textures": {
+    "middle": "glacier:block/disabled/chamber_door_middle_top_sign_disabled",
+    "side": "portalmod:block/chamber_door_side_top",
+    "sign": "glacier:block/disabled/chamber_door_side_top_sign_disabled",
+    "particle": "portalmod:block/chamber_door_side_top"
+  },
+  "elements": [
+    {
+      "from": [
+        11,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        14,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            2,
+            16,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            16,
+            2,
+            13,
+            16
+          ],
+          "texture": "#sign"
+        },
+        "west": {
+          "uv": [
+            5,
+            2,
+            11,
+            16
+          ],
+          "texture": "#middle"
+        }
+      }
+    }
+  ]
+}

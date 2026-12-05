@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao",
+  "textures": {
+    "left": "glacier:block/physics_repulsion_field_field_bottom",
+    "right": "glacier:block/physics_repulsion_field_field_bottom"
+  }
+}

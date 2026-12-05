@@ -1,0 +1,374 @@
+{
+  "block.morality_sensitivity_sensor.bell": {
+    "sounds": [
+      "glacier:block/morality_sensitivity_sensor/bell"
+    ],
+    "subtitle": "subtitles.block.morality_sensitivity_sensor.bell"
+  },
+  "morality_sensitivity_sensor.bell": {
+    "sounds": [
+      "glacier:block/morality_sensitivity_sensor/bell"
+    ],
+    "subtitle": "subtitles.block.morality_sensitivity_sensor.bell"
+  },
+  "mortality_sensitive_sensor.bell": {
+    "sounds": [
+      "glacier:block/morality_sensitivity_sensor/bell"
+    ],
+    "subtitle": "subtitles.block.morality_sensitivity_sensor.bell"
+  },
+  "block.mortality_sensitive_sensor.bell": {
+    "sounds": [
+      "glacier:block/morality_sensitivity_sensor/bell"
+    ],
+    "subtitle": "subtitles.block.morality_sensitivity_sensor.bell"
+  },
+  "cube.uwu": {
+    "sounds": [
+      "glacier:cube/uwu"
+    ],
+    "subtitle": "subtitles.glacier.cube.uwu"
+  },
+  "laser/emitter_activate": {
+    "sounds": [
+      {
+        "name": "glacier:laser/laser_activation_01",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.glacier.laser.activate"
+  },
+  "laser/beam_music": {
+    "sounds": [
+      {
+        "name": "glacier:laser/laser_beam_lp_02",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.glacier.laser.ambiance"
+  },
+  "laser/node_music": {
+    "sounds": [
+      {
+        "name": "glacier:laser/laser_node_lp_01",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.glacier.laser.node_sing"
+  },
+  "laser/node_activate": {
+    "sounds": [
+      {
+        "name": "glacier:laser/laser_node_power_on",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.glacier.laser.node_activate"
+  },
+  "laser/node_deactivate": {
+    "sounds": [
+      {
+        "name": "glacier:laser/laser_node_power_off",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.glacier.laser.node_deactivate"
+  },
+  "laser/triple_laser_sound_demo_1": {
+    "sounds": [
+      "glacier:laser/sp_a2_triple_laser_l1_01"
+    ],
+    "subtitle": "subtitles.glacier.laser.node_sing"
+  },
+  "laser/triple_laser_sound_demo_2": {
+    "sounds": [
+      "glacier:laser/sp_a2_triple_laser_l2_01"
+    ],
+    "subtitle": "subtitles.glacier.laser.node_sing"
+  },
+  "laser/triple_laser_sound_demo_3": {
+    "sounds": [
+      "glacier:laser/sp_a2_triple_laser_l3_01"
+    ],
+    "subtitle": "subtitles.glacier.laser.node_sing"
+  },
+  "turret.voice.active": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_active_1",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_active_2",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_active_4",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_active_5",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_active_6",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_active_7",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_active_8",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.autosearch": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_autosearch_1",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_autosearch_2",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_autosearch_4",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_autosearch_5",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_autosearch_6",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.deploy": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_deploy_1",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_deploy_2",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_deploy_4",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_deploy_5",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_deploy_6",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.disabled": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_disabled_2",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_disabled_4",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_disabled_5",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_disabled_6",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_disabled_7",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_disabled_8",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.fizzler": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_fizzler_1",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.pickup": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_pickup_1",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_pickup_10",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_pickup_3",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_pickup_6",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_pickup_7",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_pickup_8",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_pickup_9",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.retire": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_1_alt",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_1",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_2_alt",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_2",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_3",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_4",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_5",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_6",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_retire_7",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.search": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_search_1",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_search_2",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_search_4",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.tipped": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turret_tipped_2",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_tipped_4",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_tipped_5",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turret_tipped_6",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.launched": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turretlaunched01",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turretlaunched04",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turretlaunched08",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turretlaunched11",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  },
+  "turret.voice.shot_by_laser": {
+    "sounds": [
+      {
+        "name": "glacier:turret/voice/turret_turretshotbylaser01",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turretshotbylaser02",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turretshotbylaser03",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turretshotbylaser04",
+        "volume": 1.0
+      },
+      {
+        "name": "glacier:turret/voice/turret_turretshotbylaser05",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.glacier.turret.voice"
+  }
+}

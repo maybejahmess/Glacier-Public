@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "glacier:lettering_pixel"
+  },
+  "result": "glacier:lettering_bar",
+  "count": 1
+}

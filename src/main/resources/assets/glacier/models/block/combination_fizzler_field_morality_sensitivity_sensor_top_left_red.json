@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao",
+  "textures": {
+    "left": "glacier:block/morality_sensitivity_sensor_field_top_left_red",
+    "right": "glacier:block/morality_sensitivity_sensor_field_top_left_red"
+  }
+}

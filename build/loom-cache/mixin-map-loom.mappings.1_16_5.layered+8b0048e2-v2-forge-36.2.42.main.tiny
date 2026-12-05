@@ -1,0 +1,26 @@
+v1	named	intermediary
+FIELD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	I	age	field_70546_d
+FIELD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	I	lifetime	field_70547_e
+FIELD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	D	xd	field_187129_i
+FIELD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	D	yd	field_187130_j
+FIELD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	D	zd	field_187131_k
+FIELD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	Z	onGround	field_187132_l
+FIELD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	F	alpha	field_82339_as
+FIELD	net/portalmod/mixin/glacier/ClipbrushArrowBoundaryMixin	Z	inGround	field_70254_i
+FIELD	net/portalmod/mixins/entity/AbstractMinecartMixin	D	lx	field_70511_i
+FIELD	net/portalmod/mixins/entity/AbstractMinecartMixin	D	ly	field_70509_j
+FIELD	net/portalmod/mixins/entity/AbstractMinecartMixin	D	lz	field_70514_an
+FIELD	net/portalmod/mixins/entity/LivingEntityMixin	D	lerpX	field_184623_bh
+FIELD	net/portalmod/mixins/entity/LivingEntityMixin	D	lerpY	field_184624_bi
+FIELD	net/portalmod/mixins/entity/LivingEntityMixin	D	lerpZ	field_184625_bj
+FIELD	net/portalmod/mixins/entity/LivingEntityMixin	I	lerpSteps	field_70716_bi
+METHOD	net/portalmod/mixin/glacier/client/FireworkParticleLaserTuningMixin	()V	remove	func_187112_i
+METHOD	net/portalmod/mixin/glacier/TriggerNoLightMixin	()Lnet/minecraft/block/Block;	getBlock	func_177230_c
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	(I)Lnet/minecraft/util/SoundEvent;	getFallDamageSound	func_184588_d
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	()Z	isAffectedByFluids	func_241208_cS_
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	(Lnet/minecraft/fluid/Fluid;)Z	canStandOnFluid	func_230285_a_
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	()Ljava/lang/Iterable;	getArmorSlots	func_184193_aE
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	(Lnet/minecraft/entity/Pose;)Lnet/minecraft/entity/EntitySize;	getDimensions	func_213305_a
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	()Lnet/minecraft/network/IPacket;	getAddEntityPacket	func_213297_N
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	()V	stopRiding	func_184210_p
+METHOD	net/portalmod/mixins/entity/LivingEntityMixin	(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V	checkFallDamage	func_184231_a

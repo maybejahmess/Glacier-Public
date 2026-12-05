@@ -1,0 +1,7 @@
+{
+  "parent": "block/block",
+  "loader": "glacier:lettering_host",
+  "textures": {
+    "particle": "glacier:block/lettering/lettering_a"
+  }
+}

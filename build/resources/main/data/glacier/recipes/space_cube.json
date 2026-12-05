@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "ECE",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:end_stone"
+    },
+    "C": {
+      "item": "portalmod:storage_cube"
+    }
+  },
+  "result": {
+    "item": "glacier:space_cube"
+  }
+}

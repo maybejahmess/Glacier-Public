@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/secondary_input_indicator",
+  "textures": {
+    "back": "glacier:block/secondary_input_indicator_back",
+    "front": "glacier:block/secondary_input_indicator_reversed_on"
+  }
+}

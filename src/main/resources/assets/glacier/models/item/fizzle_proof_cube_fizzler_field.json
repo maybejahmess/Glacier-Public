@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "glacier:block/fizzle_proof_cube_fizzler_field_top"
+    }
+}

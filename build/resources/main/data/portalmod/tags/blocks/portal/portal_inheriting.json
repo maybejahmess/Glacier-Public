@@ -1,0 +1,10 @@
+{
+  "values": [
+    "portalmod:repulsion_gel",
+    "portalmod:propulsion_gel",
+    "glacier:adhesion_gel",
+    "glacier:reflection_gel",
+    "glacier:cohesion_gel"
+  ],
+  "replace": false
+}

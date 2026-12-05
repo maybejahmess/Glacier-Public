@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao_flat",
+  "textures": {
+    "left": "glacier:block/light_disruption_field_field_top",
+    "right": "glacier:block/light_disruption_field_field_top"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/cube_super_button_pressed",
+  "textures": {
+    "base": "glacier:block/cube_super_button_corner",
+    "button": "glacier:block/cube_super_button_top_persist"
+  }
+}

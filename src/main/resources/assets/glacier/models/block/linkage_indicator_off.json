@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/linkage_indicator",
+  "textures": {
+    "back": "glacier:block/linkage_indicator_back",
+    "front": "glacier:block/linkage_indicator_off"
+  }
+}

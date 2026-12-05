@@ -1,0 +1,6 @@
+{
+  "parent": "portalmod:item/tool",
+  "textures": {
+    "layer0": "glacier:item/hammer"
+  }
+}

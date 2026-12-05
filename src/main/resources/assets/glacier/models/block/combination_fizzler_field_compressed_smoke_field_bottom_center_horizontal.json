@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao_flat",
+  "textures": {
+    "left": "glacier:block/compressed_smoke_field_field_bottom",
+    "right": "glacier:block/compressed_smoke_field_field_bottom"
+  }
+}

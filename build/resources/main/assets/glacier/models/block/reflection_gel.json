@@ -1,0 +1,6 @@
+{
+  "parent": "glacier:block/gel",
+  "textures": {
+    "gel": "glacier:block/reflection_gel"
+  }
+}

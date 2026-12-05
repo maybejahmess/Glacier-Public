@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "glacier:item/force_deflection_field_emitter"
+    }
+}

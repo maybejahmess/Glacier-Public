@@ -1,0 +1,7 @@
+{
+  "parent": "glacier:block/pane_no_ao_flat",
+  "textures": {
+    "left": "glacier:block/copy_cube_reset_field_bottom_left",
+    "right": "glacier:block/copy_cube_reset_field_bottom_left"
+  }
+}

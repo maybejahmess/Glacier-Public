@@ -1,0 +1,86 @@
+{
+  "format_version": "1.9.0",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "glacier:block/morality_sensitivity_sensor_field_top_right_green",
+    "2": "glacier:block/morality_sensitivity_sensor_field_top_right_green",
+    "particle": "glacier:block/morality_sensitivity_sensor_field_top_right_green",
+    "base": "glacier:block/morality_sensitivity_sensor_emitter"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        12
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            1,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#1",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            1,
+            12,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#2",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        1,
+        8,
+        14
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            0,
+            16,
+            1
+          ],
+          "rotation": 270,
+          "texture": "#1",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            14,
+            1
+          ],
+          "rotation": 270,
+          "texture": "#2",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

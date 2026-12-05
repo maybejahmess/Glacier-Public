@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "glacier:block/white_stained_reflective_glass"
+  }
+}

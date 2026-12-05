@@ -1,0 +1,8 @@
+{
+  "parent": "glacier:block/linked_secondary_input_indicator_icon_overlay",
+  "textures": {
+    "back": "glacier:block/linked_secondary_input_indicator_back",
+    "front": "glacier:block/linked_secondary_input_indicator_reversed_on",
+    "icon": "glacier:item/laser_field_emitter"
+  }
+}

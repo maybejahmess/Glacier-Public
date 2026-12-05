@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "glacier:reflective_glass_pane",
+    "glacier:white_stained_reflective_glass_pane",
+    "glacier:orange_stained_reflective_glass_pane",
+    "glacier:magenta_stained_reflective_glass_pane",
+    "glacier:light_blue_stained_reflective_glass_pane",
+    "glacier:yellow_stained_reflective_glass_pane",
+    "glacier:lime_stained_reflective_glass_pane",
+    "glacier:pink_stained_reflective_glass_pane",
+    "glacier:gray_stained_reflective_glass_pane",
+    "glacier:light_gray_stained_reflective_glass_pane",
+    "glacier:cyan_stained_reflective_glass_pane",
+    "glacier:purple_stained_reflective_glass_pane",
+    "glacier:blue_stained_reflective_glass_pane",
+    "glacier:brown_stained_reflective_glass_pane",
+    "glacier:green_stained_reflective_glass_pane",
+    "glacier:red_stained_reflective_glass_pane",
+    "glacier:black_stained_reflective_glass_pane"
+  ]
+}

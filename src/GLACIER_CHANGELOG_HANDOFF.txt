@@ -1,0 +1,904 @@
+================================================================================
+Glacier 0.1.8 v445 — 2026-11-04 — Gravity Mod Cube-Physics Cube-Hop Compatibility
+================================================================================
+REPRODUCTION ISOLATED BY USER: With Gravity Mod cube physics enabled, the
+jump/pickup/drop cube-hop exploit still occurs despite v442-v444 guards. Turning
+Gravity Mod cube physics OFF eliminates it. Therefore the remaining bypass is
+in Gravity Mod's rigid-body ownership/interaction, not just PortalMod's
+entity collision streams or the initial drop position.
+
+- Added an optional @Pseudo Mixin at Gravity Mod CubePhysics#controls(Entity).
+  When doCubeHopping=false, only a Cube currently riding a PlayerEntity or
+  a Cube in its short post-player-drop grace returns controls=false. Gravity
+  Mod rigid-body cube simulation resumes after that grace. Gravity physics
+  for every other Cube is unchanged.
+- This specifically mimics the known working "Gravity Mod cube physics off"
+  combination during pickup/release, rather than disabling player jumping,
+  changing upward velocity, or globally turning off realistic cube physics.
+- Added a dedicated constant-time predicate in ModelCubeCollisionResolver;
+  avoids recursion with GravityModCompat.isCubePhysicsControlling(), which
+  itself calls CubePhysics#controls reflectively.
+- The release registration now invalidates GravityModCompat's per-tick
+  cached cube-physics ownership result so the dismount takes effect even if
+  the cube had been evaluated earlier in the same server tick.
+- Retains all previous v442-v444 drop collision/grace/position safeguards,
+  Dropper multi-output button transaction fixes, flat Orbit Cube movement,
+  persistent Clipbrush Fog/Gravity, and sound/memory cleanups unchanged.
+- The mixin is optional when Gravity Mod is absent (target by string and
+  require=0); doCubeHopping=true does not trigger the override.
+
+Verification is static only. No Forge full build, Gravity Mod runtime
+integration test, or in-game cube-hop reproduction has been performed here.
+
+================================================================================
+Glacier 0.1.8 v444 — 2026-11-04 — Cube Dropper Button Batch, Orbit Plane, Cube Hop Release
+================================================================================
+SOURCE: v443 full source from this conversation, preserving v442 and v443 fixes.
+
+Cube Dropper button pulses and ordered quantities:
+- Fixed a full-batch deployment losing its remaining outputs after a momentary
+  button goes LOW. The button batch latch is now authoritative while ANY
+  configured output ordinal remains pending, independently of subsequent
+  checkIndicators() results.
+- Reentrant openDropper() requests can no longer reset/fizzle the incomplete
+  sequence. Native closeDropper() is prevented from prematurely clearing it.
+- Direct vanilla redstone on the 2x2 dropper footprint is recognized on its
+  own rising edge, including when native PortalMod does not invoke openDropper()
+  on that particular secondary block face.
+- Native resetDropper() invoked by a powered button or indicator now routes
+  multi-output resets through the same complete ordered batch transaction
+  instead of fizzling cubes and losing the pending quantity.
+- WAIT-UNTIL-ALL-BROKEN and REPLACE-EACH-BROKEN both use the N-output script
+  for a manual button/indicator pulse. Duplicate quantities from a single
+  Cube Selection slot count as distinct outputs and are spawned in order.
+- A real physical outlet obstruction PAUSES the current transaction until
+  clear. Its pending ordinals survive a jam or forced door close. Other cubes
+  are never forcibly spawned into the obstruction.
+- A previously released cube belonging to this dropper is only ignored as an
+  obstruction while genuinely falling away. If it rests or collides in the
+  chute it becomes a jam rather than being skipped based only on its UUID.
+- The direct redstone edge state is saved in the dropper TileEntity NBT so a
+  held signal does not spuriously restart the batch after a world load.
+
+Orbit Cube rider stability:
+- Removed sine-wave vertical bobbing from native OrbitCube#getOrbitTargetCenter
+  and from IcePick-tagged orbit targets in CubeTagPhysicsHandler. The movement
+  remains a flat circular orbit in the owner's local horizontal/gravity plane,
+  while changes in the owner's height and gravity orientation still propagate.
+- This removes the repeated up/down rider support corrections that can cause
+  crouching to pull a rider backward on the orbit platform.
+
+Cube hopping:
+- v443's Cube#stopRiding and fallback release registration and v442's all
+  collision guards remain unchanged.
+- Added a final *geometry-based* release safeguard: only when a cube is dropped
+  directly under/intersecting its holder's gravity-relative support plane with
+  doCubeHopping=false, move that cube horizontally to the nearest unobstructed
+  non-overlapping location instead of allowing PortalMod/Gravity Mod to resolve
+  the overlap by pushing the player up onto the newly released cube.
+- This deliberately does not affect ordinary throws, other players, or the
+  doCubeHopping=true case. If a sealed area offers no safe adjacent location,
+  the existing holder/cube collision-suppression fallback remains in effect.
+
+Verification:
+- Static Java parser and JSON/mixin/ZIP integrity checks only; no successful
+  Forge Gradle compile or in-game test is claimed. These changes require
+  gameplay verification, particularly the exact old cube-hop reproduction and
+  multi-output button/reset behavior on multiplayer servers.
+
+================================================================================
+Glacier 0.1.8 v443 — 2026-11-04 — Cube-Hop Release + Fog/Gravity Latches + Orbit + Dropper + Memory
+================================================================================
+SOURCE VERIFICATION: The supplied `src.zip` was already a v442 codebase. Although its
+changelog begins with a v435 entry, its later entries and Java source include the
+v436-v442 fixes, including the v442 drop-grace map, Gravity Mod collision filters,
+Stock Fizzler arbitration, and AutoPortal UUID layout. The previous Nov 4 patch was
+incorrectly labeled "v435-based" because only the first changelog header was read.
+Version 443 integrates all of those existing v442 sources with the Nov 4 feature pass.
+No old v442 collision source was intentionally overwritten by an earlier revision.
+
+Cube hopping (doCubeHopping=false):
+- The v442 drop-grace code was not reliably attached at the concrete release site:
+  its only direct registration was the optional TestElementEntity stopRiding mixin.
+- Cube#stopRiding now registers the former holder/cube pair before and after the
+  parent release operation. This allows all existing v442 player-vs-cube filters to
+  detect that pair even during release-time collision and after detach.
+- Cube#tick also tracks held-to-unheld transitions as a fallback if an external
+  code path removes the passenger without going through Cube#stopRiding. Its
+  previous-holder reference is weak and cleared immediately on release/removal.
+- Cube#canCollideWith and Cube's own PortalMod BoatEntity-style per-tick push loop
+  now independently respect the former-holder suppression, instead of depending
+  exclusively on Mixin filters on World#getEntityCollisions or Entity#push.
+- The recent-drop predicate no longer deletes its release record if it is consulted
+  while the cube is still mounted on that same player during the release operation;
+  a different carrier does invalidate the old record.
+- The existing v442 8-tick guaranteed grace, separation-based extension, 20-tick
+  hard expiry, model/legacy/Gravity-Mod paths, and doCubeHopping=true behavior stay
+  intact. No arbitrary upward player-velocity clamp or thrown-cube impulse changes.
+- Source-level changes only: actual game test still required to establish whether
+  the exploit is fully eliminated. No Gradle wrapper or full dependency project
+  was provided in src.zip, so no successful Forge compile is claimed.
+
+Merged Nov 4 feature/performance/memory pass:
+
+Clipbrush:
+- Each numbered Fog boundary gets Inside / Keep / Clear modes in the Glacier Fog GUI.
+  Keep captures that boundary's fog when entered and leaves it active past the boundary;
+  Clear removes it on entering a separate configured Clipbrush, obeying the existing
+  fade-out settings. Inside preserves the pre-v443 behavior. The client tracks crossings rather
+  than resetting fog twice during density/color rendering in one frame.
+- Each numbered Gravity boundary gets Inside / Keep / Reset modes, independently of the
+  direction and exact-strength controls. Keep latches only enabled direction/strength
+  values; Reset restores pre-latch player values; inside-only overrides remain temporary.
+  Per-player state resets on logout/death/world switch. Both mode keys are stored in
+  per-boundary NBT profiles, with absent old keys defaulting to Inside.
+
+Orbit Cube / server cost:
+- Do not re-publish the orbiting UUID DataParameter while its membership string is
+  unchanged; prevents redundant tracked-entity metadata dirties/packets.
+- Skip portal-traversal/momentum validation for players with no registered Orbit rider support.
+- Avoid entering/allocating crouch-pose collision scopes when no Orbit-supported platform
+  must be suppressed. Skip reflective Gravity Mod direction checks in World#getEntities
+  unless an actual Orbit carry/pose platform requires evaluation.
+- These are targeted hotspot reductions, NOT a proven resolution of every Spark sample.
+  Spark CPU samples report sampled call paths, not exact call frequency or heap retention.
+
+Cube Dropper:
+- A button/indicator activation with multiple configured output ordinals now requests
+  a complete ordered reset/redeployment even in Replace Each Broken, including repeated
+  quantities within one selection slot. Both modes retain the full-batch state after
+  momentary button release so the remaining ordinals are not lost. Normal automatic
+  individual replacement remains
+  unchanged. The active button batch survives signal deactivation while doors are open.
+- The ordered count/cursor and active batch are persisted; blockage aborts the batch and
+  requires a subsequent activation rather than forcing cubes through an occupied outlet.
+
+Memory retention:
+- Replaced a broken weak-key sound map whose values strongly retained their TileEntity
+  keys; Laser Node sounds are pruned and stopped on ClientWorld unload.
+- Added ClientWorld unload teardown to entity-following Turret Voice sound cache and
+  Clipbrush fog's static ClientWorld reference/retained-fog state.
+- Cleared server player-session Clipbrush selection, Hammer channel clipboard and Ice Pick
+  tag clipboard caches on disconnect while preserving intended player/item NBT copies.
+- A CPU Spark profile cannot confirm full heap leak resolution; compare heap samples on
+  repeated load/unload to validate long-term memory usage.
+
+Validation note: changes were statically checked only; no Forge Gradle project/wrapper,
+no full Minecraft dependencies and no runtime world reproduction were provided in zip.
+
+Glacier 0.1.8 v435 — Clipbrush Fog Fade / Sparse Profile Persistence Repair
+
+- Fixed the boundary-crossing Fog Fade regression introduced by the v428 Clipbrush NBT compaction. v428 stopped serializing boundary #1's full `Profile` compound under the incorrect assumption that the legacy root NBT contained every boundary option. The root is only a compatibility subset and does not contain Fog Fade enabled state, Fade In/Out times, fog color/distance/strength, or several lighting/force/profile options. After a save/reload those omitted values therefore fell back to defaults, making Fog Fade turn off and causing an instant snap when leaving the Clipbrush.
+- Boundary #1 now always serializes exactly one authoritative full Profile. The legacy root subset remains for backward compatibility, so this restores correctness without returning to the old duplicate full-profile write.
+- Additional numbered boundaries may still omit their Profile when it is identical to boundary #1, preserving the useful part of the v428 NBT reduction. The loader now explicitly makes missing additional profiles inherit the loaded boundary #1 Profile, rather than rebuilding them from the incomplete legacy root subset.
+- Existing v428-v434 worlds remain loadable. Values that were already omitted and subsequently lost by an older save/reload cannot be reconstructed from disk; those particular mapper settings need to be set once again, after which v435 persists them correctly.
+- The fix is general rather than fog-only: it prevents all per-boundary settings that are absent from the legacy root subset from silently resetting across world save/load.
+
+Glacier 0.1.8 v429 — Tri-Shot Locked-Mode Portal-Color Tooltip Mapping
+
+- Reworked only the vanilla/non-CPGS Tri-Shot `Portal colors` tooltip presentation for Hammer shot-lock combinations. The real Primary/Secondary/Tertiary NBT colours, firing logic, portal rendering, and CPGS integration are unchanged.
+- All three shots enabled still display their three real colours normally.
+- With Primary + Tertiary enabled, the first two display slots both use Primary and the third uses Tertiary (default example: Blue & Blue & Green). Secondary + Tertiary mirrors this with Secondary duplicated (Orange & Orange & Green).
+- With exactly one shot enabled, all three display slots use that one shot's colour (Primary-only = Blue/Blue/Blue, Secondary-only = Orange/Orange/Orange, Tertiary-only = Green/Green/Green with default dyes).
+- With Primary + Secondary enabled and Tertiary locked, the third display slot follows the most recently fired active shot using PortalMod's existing `LastPortal` value, so it alternates between the Primary and Secondary colour as those shots are fired. If no applicable shot has been fired yet, Primary is the deterministic fallback.
+- With no shots enabled, all three tooltip slots remain `Locked`. Custom dye colours follow the same mapping rules; the Blue/Orange/Green examples are only the default Tri-Shot colours.
+
+Glacier 0.1.8 v428 — World Load / Save I/O Pass 2
+
+- Removed a major integrated-server world-load waste in Clipbrush lighting. `ClipbrushZoneManager.LIGHTING_INDEX` is consumed only by client render mixins, but v427 still expanded every configured Darkness/Lighting boundary across its complete chunk rectangle on both the server and client during `onLoad`. Server-side registration now skips the render-only chunk index entirely.
+- Initial client Clipbrush attachment now builds the lighting lookup without immediately dirtying the entire field for a second render rebuild. Freshly received chunks are already being compiled against the newly registered index; live GUI/profile changes still invalidate and rebuild the affected render range exactly as before.
+- Reduced persistent Clipbrush NBT without changing the save schema or breaking older Glacier readers. Boundary #1 no longer serializes a second full Profile compound because the legacy root keys already contain that exact profile and the existing loader already inherits missing profiles from the root. Additional boundaries also omit their Profile only when it is identical to boundary #1. Empty Entrance/Exit passage lists are no longer written.
+- Added world-unload cleanup for the v426 `ClipbrushPlayerZoneEffectHandler` state map. That map owns a strong `World` reference while gravity/portal-lock zone state is active; it now participates in the same teardown path as the v424 FastField cleanup so repeated save/quit/reload cycles cannot retain detached worlds through this newer subsystem.
+- Added the same explicit world-unload cleanup for `OrbitRiderSupportTracker`. Its weak World key was not actually sufficient because each support record retained a live platform Entity, which itself retained the World; unloading while a rider was supported could therefore keep the detached world reachable indefinitely.
+- Laser Catcher/Relay beam heartbeat state no longer calls `TileEntity#setChanged()` merely for transient `laserCount`/`lastLaserTouchTick` bookkeeping. Those values are intentionally not persisted; actual ENABLED block-state transitions already dirty the chunk. This reduces unnecessary dirty-chunk writes during world saves without changing laser behavior.
+- Laser Catcher/Relay saves also stop writing the old neutral `LaserCount=0` / `LastLaserTouchTick=MIN_VALUE` placeholder tags. Their loaders have always reset those heartbeats on load, so omitting them is backward-compatible and trims per-node chunk NBT.
+- Fixed `LetteringHostTileEntity#load` performing a live `refreshLetteringModel()` while NBT was being deserialized. That method sends a block update, so world/chunk loading could immediately dirty and rebuild every Lettering Host; update packets also caused a redundant second refresh. Disk/chunk load now only invalidates the local caches and lets normal model-data access rebuild them lazily, while real editing/network update paths still refresh once.
+- The v428 NBT reduction is backwards-compatible with v427 and older current-format loaders because it only omits values whose established fallback is already identical; no new compact/sparse schema was introduced.
+
+Glacier 0.1.8 v427 — Clipbrush Gun-Lock Subtabs + Ascension Cube Textures
+
+- Split `Portal Options > Gun Shot Locking` into two Glacier-style subtabs: `Persistent >` and `While Inside >` instead of showing both modes and their shot controls on one page.
+- Persistent subtab keeps its per-shot `No Change / Lock / Unlock` controls plus an Enabled toggle. While Inside gets its own Enabled toggle plus independent Primary/Secondary/Tertiary temporary-lock toggles. Enabling one mode remains mutually exclusive with the other because both still use the existing single mode field; runtime lock semantics and saved NBT format are unchanged.
+- Added the supplied Ascension Cube 64x64 base, glow, and active-glow textures under Glacier's normal cube texture path.
+- Ascension Cube now renders through `GlacierCubeRenderer("ascension_cube")` instead of PortalMod's StorageCubeRenderer, so the supplied base texture and inactive/active emissive layers are actually used.
+
+Glacier 0.1.8 v426 — Clipbrush Portal-Gun Lock Zones + Gravity Mod Zone Overrides
+
+- Corrected the client accessibility default: `Disable Screenshake` is OFF by default again. Existing user config values remain respected; this only changes the default used when the setting is absent.
+- Added `Portal Options > Gun Shot Locking` to each Clipbrush boundary with two mutually-exclusive modes:
+  - `Persistent`: each Primary/Secondary/Tertiary shot can be `No Change`, `Lock`, or `Unlock`. Lock state follows the player after leaving the zone and is only changed when entering another Persistent zone configured to lock/unlock that shot.
+  - `While Inside`: selected shots are blocked only while the player overlaps the zone and immediately return to their underlying Portal-Gun/Hammer lock state after exit.
+- Clipbrush zone locks are implemented as a separate player-scoped overlay (`GlacierClipbrushPortalLockMask`) so zone behavior never destroys the Portal Gun's mapper-authored base lock configuration. Normal and Tri-Shot guns both use the effective base-minus-zone mask; Tertiary is supported.
+- Persistent zone-lock state is stored on the player, reapplied to Portal Guns in inventory/offhand, survives dimension/player cloning, and can be cleared by later Persistent unlock zones. Temporary item overlay state is cleared on login/logout and reapplied from the player state.
+- Added Gravity Mod-backed `Gravity >` Clipbrush options, visible only when `gravitymod` is installed. Direction and strength are independent per boundary.
+- `Change Gravity` forces one of Gravity Mod's six real directions while the player is inside the zone and restores the direction they had on entry when they leave.
+- `Gravity Strength` accepts a directly typed numeric multiplier. Glacier reflects the installed Gravity Mod `IGravityCapability.MIN_STRENGTH` / `MAX_STRENGTH` constants; the supplied Gravity Mod 3.0.0 source defines the true range as `0.0x` through `10.0x` (`1.0x` normal, values such as `0.165x` valid for Moon-like gravity).
+- Gravity overrides use Gravity Mod's own `GravityAPI.setDirection(..., true)` and `GravityAPI.setStrength(...)`, matching its field behavior and network sync instead of reimplementing gravity physics. Original direction/strength are restored independently on zone exit.
+- Overlapping Gravity Clipbrushes resolve direction and strength independently to the nearest containing configured boundary, with deterministic tie-breaking.
+
+Glacier 0.1.8 v425.2 — Portal Gun Tooltip Cleanup
+
+- Removed Glacier's redundant `Shots: ...` tooltip line from both normal Portal Guns and Tri-Shot Portal Guns.
+- PortalMod/Tri-Shot already exposes shot lock state through the native `Portal colors` tooltip (`<Locked>`), so Glacier now adds only the Portal Gun `Channel:` line.
+- Hammer shot-lock configuration, Primary/Secondary/Tertiary masks, None/All options, and AutoPortal channel-copy behavior are unchanged.
+
+================================================================================
+================================================================================
+Glacier 0.1.8 v425.1 — Portal Gun Channel Compile Hotfix
+================================================================================
+- Fixed the v425 Java compile failure in `HammerItem`: the new Portal-Gun channel clipboard helpers referenced Glacier `ItemInit.HAMMER` twice without importing `net.glacier.init.ItemInit`, producing exactly two `package ItemInit does not exist` errors.
+- No Portal Gun channel, shot-lock, AutoPortal, or Hammer behavior was otherwise changed in this hotfix.
+- Rechecked the full Java tree for bare `ItemInit` references without a matching Glacier/PortalMod import; no additional unresolved usages were introduced by v425.
+
+================================================================================
+Glacier 0.1.8 v425 — Physical Portal Gun Channels + Tri-Shot Shot Locks
+================================================================================
+- Added a first-class visible channel identity to normal Portal Guns and Glacier Tri-Shot Portal Guns. A physical gun's channel is its real PortalMod `gunUUID`, shown as a compact 32-hex value, so an AutoPortal linked from that channel uses the exact same logical portal pair as the held gun instead of a separate synthetic named-channel UUID.
+- Normal Portal Gun and Tri-Shot tooltips now show `Channel: ...` and the currently enabled shot set. The Hammer Portal Gun screen also displays the channel directly.
+- Added Hammer Portal-Gun channel copy/paste flow. With a Portal Gun/Tri-Shot in main hand and Glacier Hammer in offhand, the Portal Gun Hammer screen has `Copy Channel`; the Hammer stores that Portal-Gun channel in its own dedicated clipboard NBT. AutoPortal Hammer configuration exposes `Paste Gun Channel` when that clipboard is present.
+- AutoPortal channel storage now preserves physical 32-hex/UUID channels in addition to Glacier's legacy short named mapper channels. Physical channels resolve back to the exact PortalMod gun UUID; existing named channels retain the previous deterministic Glacier UUID behavior.
+- AutoPortals already linked by PortalMod's stock wrench now display their physical gun UUID as the same visible channel when no Glacier channel string is present.
+- Reworked Portal Gun Hammer locking into an explicit per-shot bitmask. Normal Portal Guns expose Primary, Secondary, Both, and None. Tri-Shot guns expose independent Primary, Secondary, and Tertiary toggles plus All and None. `None` locks both shots on a normal gun and all three shots on a Tri-Shot.
+- Added authoritative Primary/Secondary shot blocking on both client and server for guns configured through Glacier's fire-mask system. Legacy PortalMod guns that have never been migrated keep PortalMod's original `Locked` behavior until they are configured through Glacier, avoiding an unsolicited behavior change to old maps/items.
+- Tri-Shot Tertiary locking is now enforced in client firing, server placement, crosshair state, tooltip colors, and Tri-Shot fizzle handling. The Tri-Shot modification recipe also seeds Glacier's fire mask from its existing Primary/Secondary/Tertiary chain-lock result.
+- Glacier mirrors simple mask states back into PortalMod's native `Locked` NBT (`Left`, `Right`, `Tertiary`, or `None`) for compatibility. Combinations that PortalMod's one-string format cannot represent remain authoritative in `GlacierPortalFireMask`, while later external/native `Locked` edits are detected and migrated back into the mask.
+- Added `PortalGunChannelLockMixin` to Glacier's common mixin set and extended the existing PortalGunClient shot-context mixin rather than introducing a second overlapping client injection.
+- Static source validation completed: JSON parses, configured mixin/source correspondence, and changed Java structural checks are clean. A real Gradle compile could not be completed in the available environment because the Gradle wrapper distribution is not cached and `services.gradle.org` is unreachable; compile/runtime validation remains for the user's normal Forge project environment.
+
+================================================================================
+Glacier 0.1.8 v424 — World Save/Load Lifecycle Performance Repair
+================================================================================
+- Fixed a real cross-world retention leak in `FastFieldEntityTickHandler`. The global Morality Sensor continuity maps kept strong `World` references (including a strong-key `ACTIVE_ENTITY_SENSOR_CHUNKS` map) with no world-unload teardown, allowing old ServerWorlds/entity state to survive save-and-quit/reload cycles. World unload now clears all entity continuity/sensor state owned by that world and resets the cleanup baseline.
+- Corrected `FastFieldEntityTickHandler.cleanupOldState` so age eviction is scoped to the activity's own World. A newly loaded world's game time can be lower than an old world's; the old cross-world subtraction could either retain stale state indefinitely or evict state belonging to another dimension.
+- Added the same world-unload fallback cleanup for `FastFieldPlayerTickHandler` continuity, portal-discontinuity, guard, and remembered sensor-controller state. Normal PlayerLoggedOut cleanup remains intact.
+- Hardened PortalMod's copied `PortalManager.clear()` so world replacement also clears transient scheduled placements, pending entity removals, and `unloadingChunk`. Those queues hold direct World/Entity/Player references and are not persistent portal data, so carrying them into a newly loaded world is both incorrect and retention-heavy.
+- Removed duplicate Clipbrush lighting-index construction during initial chunk/world load. `ClipbrushZoneTileEntity#load` could rebuild the full chunk index and then `onLoad()->register()` immediately rebuilt it again. Initial disk loading now builds once in `onLoad`; already-live network/config reloads still refresh immediately.
+- Deduplicated each Clipbrush controller's stored lighting chunk keys with a `LinkedHashSet`. Multiple lighting/darkness boundaries overlapping the same chunks no longer cause repeated `removeIf` scans of the same chunk buckets during profile refresh, unload, or save-and-quit teardown.
+- This pass deliberately does not alter Glacier's persistent world/NBT schema. Existing worlds remain format-compatible; the changes target runtime lifecycle retention and duplicated index work instead of rewriting saved data.
+- Static/source validation completed. A real Gradle compile was attempted in the available environment, but the Gradle wrapper distribution is not cached and `services.gradle.org` is unreachable here, so the compile must still be run in the user's normal project environment.
+
+Glacier 0.1.8 v423 — Clipbrush No-Drag Physics / AutoPortal Hammer / Lowered Protruding Catcher
+
+- Corrected Clipbrush `No Air Resistance` physics. v418/v421 only toggled PortalMod's `IDragCancelable`, whose native travel hook removes the vertical 0.98 damping but intentionally leaves horizontal X/Z multiplied by Minecraft's final movement-friction/air-drag factor. Glacier now hooks the same post-gravity travel locals after PortalMod and, while the LivingEntity is airborne inside an enabled Clipbrush boundary, restores the pre-drag X/Z velocity and the gravity-adjusted pre-0.98 Y velocity. Gravity still accelerates falling; ground friction and fluid movement remain vanilla. This matches the mapper-facing meaning of no air resistance: forward and falling momentum are no longer bled away every tick in open air.
+- Fixed Hammer interaction with Auto Portals, especially floor/ceiling placements. PortalMod stores the AutoPortalTileEntity on the `DOWN_LEFT` quad part, while `MultiBlock#getMainPosition` resolves the generic `UP_LEFT` main block. Glacier's Hammer lookup incorrectly queried that no-TE generic main part. It now uses PortalMod's exact `AutoPortalBlock#getOtherBlock(..., DOWN_LEFT, FACING, DIRECTION)` transform from native wrench interaction, so clicking any of the four Auto Portal parts resolves the real tile and opens the Glacier AutoPortal GUI.
+- Corrected the lowered protruding/wall Laser Catcher collision from the v418 full-block regression. The protruding lowered catcher now uses the exact same one-pixel mounted directional collision/selection/occlusion shape as the protruding lowered Laser Emitter. The separate full-block Lowered Laser Catcher keeps its 16x16x17 stock catcher footprint.
+
+
+================================================================================
+Glacier 0.1.8 v422 — Experimental Dual-Spawn Cube Dropper Section
+
+- Added a dedicated `Dual Spawn (Experimental)` section at the very bottom of the Hammer Cube Dropper selection GUI. These entries are intentionally separated from ordinary Storage/Companion/Vintage/Misc cubes because their addon implementation already produces a paired/two-entity result from one configured output event. Glacier does not spawn an extra duplicate on top of the addon's native pair.
+- Restored the requested Portal Mod Additions paired cubes to that experimental section: Kity/Kitty Cube, Nyan Cube, Schrodinger Catcher Cube, and Schrodinger Giga Cube. Matching remains tolerant of PMA prerelease registry/display naming differences.
+- Added dynamic ApertureProps Schrodinger cube discovery to the same experimental bottom section. ApertureProps remains optional; only registered Schrodinger-named spawn-egg/entity entries are exposed, so Glacier does not hard-depend on a particular ApertureProps build or enumerate unrelated props.
+- Server-side Cube Dropper validation now accepts the experimental ApertureProps Schrodinger entity ids as supported dropper outputs. The existing ordinary PMA validation remains intact, while the experimental PMA entries are no longer filtered out client-side.
+
+
+================================================================================
+Glacier 0.1.8 v421 — Clipbrush Air-Resistance Persistence / PMA Dropper Validation
+
+- Fixed Clipbrush `No Air Resistance` not persisting or taking effect on boundary #1. The option had GUI/profile NBT but no legacy-backed field in `ClipbrushZoneTileEntity`, so boundary #1 always evaluated the feature as false and save/load rebuilt its profile without the enabled value. Added the missing runtime field plus legacy-profile, world-NBT save/load, and boundary-0 runtime bridging.
+- Clipbrush Atmosphere `Back` now commits the current boundary draft before returning to Function options. Back remains navigation rather than a server save/cancel, but the edited Air Drain / No Air Resistance values are no longer vulnerable to being discarded while moving through the Hammer menus.
+- Fixed PortalMod Additions cubes disappearing immediately after saving Cube Dropper selection. The client picker accepted PMA registry entries, but the server-side `validateSelection` namespace allow-list still rejected every `portalmodadditions:*` id. PMA is now accepted server-side while still requiring the registered entity to pass Glacier's supported-cube type check.
+- Removed the PMA novelty entries requested not to appear in the Cube Dropper picker: Kity/Kitty Cube, Nyan Cube, Schrodinger Catcher Cube, and Schrodinger Giga Cube. Filtering checks both PMA registry paths and normalized visible names for prerelease identifier/name variation.
+- The requested PMA dirty/dirty-companion, eroded storage/companion, vintage companion, exploding cubebol, and Cube of Absolute Death entries remain dynamically registry-driven and only appear when the installed PMA version actually provides them; any PMA entry whose visible/registry name matches the explicit novelty blacklist is hidden.
+
+
+================================================================================
+Glacier 0.1.8 v420 — PMM Multi-Cube Intake Queue Correction
+================================================================================
+- Corrected the v418 PMM multidrop bridge direction. Glacier multi-output Cube Droppers once again use PMM's native Vacuum Grate intake as the physical spawn/start point and travel through the tube intake -> dropper, rather than spawning at the dropper and reversing the route.
+- Multi-output batches are now queued into the same PMM tube at a fixed 20-tick / 1-second interval. Cube #1 enters immediately, cube #2 enters one second later, cube #3 one second after that, and so on. Cubes already travelling in the tube do not block later configured outputs, so several batch members can be in flight concurrently on long routes.
+- The bridge preserves Glacier's full multi-output UUID/selection-slot tracking instead of PMM's stock `entityUUIDs.clear()` single-cube replacement behavior. Replace-each-broken and wait-until-all-broken semantics continue to use Glacier's configured batch accounting.
+- Intake spawning now mirrors PMM's native `TubeEnds.boreCentre(...)` position when those optional PMM helpers are available, with PMM's own first curve point as a compatibility fallback. TubeTravel still receives the real intake so the intake grate remains authoritative for speed, camera locking, and cube/turret roll settings.
+
+================================================================================
+Glacier 0.1.8 v419 — Faith Plate Target Selector / Hammer + Wrench Repair
+================================================================================
+- Reworked the Glacier Faith Plate multi-target Hammer page to match the existing Clipbrush Entrance/Exit numbered selector language: `-`, numbered target slots, `+`, and Back on one row. Faith Plates now expose up to 8 target slots, with configured slots visually distinguished from reserved/unplaced slots.
+- New Faith Plate target slots still default to all four filters enabled (Players, Cubes, Mobs, Other Living). Clicking a numbered slot opens the Glacier per-target filter page and Set/Replace Target action.
+- Fixed Hammer-driven Faith Plate target placement. PortalMod's client tick used to immediately abort `FaithPlateTER.selected` whenever the selected hotbar item was not the stock Wrench; Glacier now keeps the native selector alive while the Hammer is held, and Hammer right-click delegates to PortalMod's exact native Wrench target-confirmation path.
+- Hammer target placement now suppresses the matching server-side Hammer interaction while PortalMod reports that player as configuring a Faith Plate, preventing the destination block from accidentally opening another Hammer GUI during the target click.
+- Added render-only Hammer compatibility for PortalMod's Faith Plate pointed-path preview so the native parabola/target marker can remain visible while choosing a destination with the Hammer. The preview hook is non-critical (`require=0`) so a renderer mapping difference cannot prevent game startup.
+- Restored the stock PortalMod Wrench as a valid Faith Plate editor after multi-target support. A native Wrench configuration session is mapped to Glacier target slot 1 and resets that slot's filter mask to the normal default/all-entities behavior; the native `CFaithPlateUpdatedPacket` result is then captured into that slot. Existing later target slots are preserved.
+
+================================================================================
+Glacier 0.1.8 v418.2 — Production Faith Plate Mixin Name Hotfix
+================================================================================
+- Fixed a production-only startup crash in `FaithPlateMultiTargetMixin`. PortalMod source/development names the inherited TileEntity transform hooks `rotate(Rotation)` and `mirror(Mirror)`, but Forge 1.16.5 reobfuscates those overrides in the production PortalMod jar to `func_189667_a(Rotation)` and `func_189668_a(Mirror)`. The multi-target Faith Plate mixin now accepts both development and SRG runtime names, matching Glacier's existing Trigger multi-zone compatibility pattern.
+- This specifically fixes the `InvalidInjectionException` reported while loading PortalMod 1.3.1 where `glacier$rotateTargets` could not find `rotate(Lnet/minecraft/util/Rotation;)V`; the mirror hook was corrected at the same time so it would not become the next startup failure.
+
+================================================================================
+Glacier 0.1.8 v418.1 — Hammer Configuration Compile Hotfix
+================================================================================
+- Fixed the v418 Java compile failure in `HammerScreen`. The AutoPortal and Faith Plate Hammer routing branches referenced `AutoPortalHammerConfiguration` and `FaithPlateHammerConfiguration` without importing their `net.glacier.util` classes. Added the two missing imports; no runtime behavior or configuration format changed.
+- This directly resolves the only two javac errors reported by the v418 `compileJava` pass. The remaining 51 lines in that build output are Mixin annotation-processor warnings, not Java compilation errors.
+
+================================================================================
+Glacier 0.1.8 v418 — Clipbrush Inversion / Hammer Channels / Multi-Target Faith Plates / Tube Compatibility
+================================================================================
+- Decoupled Clipbrush Inverted mode from Block Players. Inverted now applies its one-way containment rule only to entity classes enabled by the normal Block filters; for example Players may remain completely passable while Block Cubes allows cubes into the region but prevents them from leaving. Solid Volume remains mutually exclusive with Inverted.
+- Reworked Clipbrush Entrance/Exit slot drafting so multiple numbered slots can be reserved before the previous region is placed. Unplaced slots remain visible and are positioned in order, while existing regions can still be redrawn individually.
+- Added Clipbrush `No Air Resistance` under Atmosphere. The implementation hooks PortalMod's actual LivingEntity drag-application point, asserts cancel-drag only for that travel calculation while the entity intersects the configured Clipbrush, and restores PortalMod's prior drag state immediately afterward so portal/Faith-Plate momentum ownership is not permanently overwritten.
+- Restored lowered protruding/wall Laser Catcher physical selection/collision to Glacier's shared stock directional catcher footprint (16x16 face with the one-pixel forward protrusion / 17 deep) for every orientation, including UP/DOWN. The lowered visual head is no longer a separate special vertical collision body.
+- Added Glacier Hammer configuration for Auto Portals: a 16-character named wireless channel plus Primary/Secondary/Tertiary end selection. Matching non-empty channel names derive the same logical portal-gun UUID; Tertiary uses Glacier's existing Tri-Shot AutoPortal routing. Blank channel names preserve ordinary PortalMod Portal-Gun links while still allowing end selection.
+- Added Glacier-style multi-target Faith Plate configuration. Faith Plates can store up to 16 ordered destinations with per-target Players/Cubes/Mobs/Other Living filters. Target placement reuses PortalMod's native in-world parabola target editor and native launch math; runtime chooses the first configured target whose filter matches the launched entity. Saved target lists also rotate/mirror and expose portal helpers for each configured destination.
+- Added temporary Ice-Pick Frictionless behavior for cubes physically standing on Propulsion Gel. The transient state clears as soon as the cube leaves the gel and still respects Glacier's pre-existing master Ignore Gels behavior. The proposed per-gel Ignore Gels submenu/flags were deliberately removed from this pass.
+- Water Cubes now cleanse PortalMod gel coatings from individual block faces their actual model body touches, including multi-face gel blocks; only contacted painted faces are removed.
+- Changed the client `disableScreenshake` startup default to true. Existing explicit config values remain authoritative.
+- Extended the Cube Dropper catalog to discover PortalMod Additions cubes dynamically from the registry. The requested dirty/eroded/vintage/misc variants are categorized and ordered beside their Glacier/PortalMod counterparts, and entries simply do not exist when an older/absent addon version does not register them.
+- Added optional PMM/PortalModMod vacuum-tube compatibility for Glacier multi-output Cube Droppers. Single-output PMM behavior is untouched. Multi-output droppers preserve Glacier's whole UUID batch and selected slot quotas instead of PMM clearing the list to one cube; each missing configured output is spawned at the dropper side and routed through the exact linked intake path in reverse, while PMM's actual intake still supplies tube speed/camera/roll settings.
+- `/glacier debug`, `/glacier screenshake`, and `/glacier fade` were already present in the supplied v417 source and were retained rather than duplicated.
+
+================================================================================
+Glacier 0.1.8 v417 — WAIT Dropper Duplicate-Quantity Indicator Repair
+================================================================================
+- Fixed indicator-controlled Cube Droppers in `Wait until all are broken` mode stopping after the first output when the configured batch contains repeated copies of the same cube type. WAIT deployment is now driven for the full open cycle by the live indicator level plus the configured output ordinal count, rather than trusting a transient batch flag/pending count that could collapse back to PortalMod's single stocked reserve.
+- Added an exact WAIT output-spawn helper: output #N resolves from `selectionSlotForOutputIndex` before every spawn, so `Storage Cube x2`, two identical Cube Selection slots, and mixed-type batches all execute as separate output ordinals instead of relying on entity-type uniqueness.
+- Added a runtime WAIT invariant while a toggle indicator remains ON: `pending = configured total - actually issued`, and the close path recomputes the same invariant before allowing the doors to close. A lost transient flag can no longer truncate a live batch after cube #1.
+- Hardened single-type quantity migration. If an older/saved dropper contains a stale per-slot quantity of 1 but its mirrored output total is 2+, a one-type selection now safely recovers the larger total as repeated copies of that same cube. Multi-type quantity lists remain authoritative.
+
+================================================================================
+Glacier 0.1.8 v416 — Clipbrush Test-Element Entity Lighting Repair
+================================================================================
+- Fixed Clipbrush virtual Lighting still leaving PortalMod cubes/test elements dark. The v411 EntityRenderer/EntityRendererManager hooks were not the final light source for PortalMod test elements: `TestElementEntityRenderer#render` deliberately throws away the packed-light value supplied by the dispatcher and rebuilds it directly from `World#getBrightness` immediately before rendering. Added a targeted client mixin at that exact `LightTexture.pack` call so the Clipbrush virtual block-light level is applied after PortalMod's local-world-light recalculation and before its normal fizzle-light pass. This covers the normal storage/companion/Glacier cube renderer hierarchy and other PortalMod TestElementEntityRenderer users without changing gameplay light or placing real light blocks.
+
+================================================================================
+Glacier 0.1.8 v415 — Source-Reviewed Gravity Friction + Trigger + Mutual Mesh Pass-Through
+================================================================================
+- Fixed the remaining Gravity Mod Frictionless regression after reviewing the supplied Cube Physics source. Gravity Mod `CubeRigidBody#step` rebuilds linear velocity from the movement vector supplied each step; zeroing contact friction does not undo PortalMod/LivingEntity drag already present in that input. v413 also removed Glacier's persistent frictionless tangent carry and v414 reset the carry fields every rigid tick, making that compatibility path effectively dead. The carry is restored only on the gravity-relative tangent axes before/after the rigid step while local Y is always preserved verbatim, so Gravity Mod retains its native fall/restitution bounce. Real horizontal collisions clear/adopt the solver result instead of forcing stale glide through walls.
+- Fixed Shift+Wrench Trigger Mobs -> Portals texture cycling at the actual renderer state source. `TriggerTERQuarterFieldMixin` renders Glacier triggers from `TriggerQuarterFieldAccess` boundary #0 mode whenever that access mixin exists; the wrench cycle was only changing PortalMod TYPE + the separate portal boolean, leaving boundary mode stuck on MOB (1). Shift+Wrench now changes all three representations together: PLAYER/MOB blockstate, portal-detection flag, and boundary #0 mode 0/1/2 on both client prediction and server authority. This matches why the Hammer/right-click configuration path already rendered Portals correctly.
+- Made Water Cube <-> Wire Mesh Cube pass-through truly mutual. The direct Gravity Mod collection filters were already symmetric, but Glacier's movement-scoped collision context only opened for WaterCube, so ordinary/PortalMod movement initiated by a WireMeshCube could still see a WaterCube collision. The same scoped context now opens for either member of the pair; tagged block pass-through remains Water-Cube-only.
+
+================================================================================
+Glacier 0.1.8 v414 — Gravity Physics Pass-Through + Frictionless + Trigger Cycle Repair
+================================================================================
+- Fixed Water Cube still colliding with Wire Mesh Cube while Gravity Mod Cube Physics is enabled. The v413 helper-specific redirects did not cover every rigid/model entity-query route used at runtime. Added a movement-scoped World#getEntities filter that removes only the WaterCube<->WireMeshCube pair while a Water Cube move / Gravity CubePhysics step is active, so CubePhysics, model-collision, and entity-collision collection cannot re-introduce the mesh as an obstacle. Normal World entity queries outside that Water Cube move are unchanged.
+- Fixed Ice-Pick Frictionless cubes still being stopped by Gravity Mod Cube Physics. `CubePhysics#frictionOf` only controls ordinary block obstacles; Gravity Mod also creates entity, PortalMod-additional, and cube obstacles with hard-coded friction. Glacier now suppresses only `CubeRigidBody#solveFriction` during a Frictionless cube's rigid-body step. Normal contact impulses and `applyRestitution` remain native, so Gravity Mod's small gravity bounce is preserved.
+- Added a second frictionless safeguard for late LivingEntity/PortalMod drag after Gravity Mod has written its solved velocity. Only gravity-relative tangent X/Z loss is restored at Cube.tick tail; the solver's gravity-axis Y component is copied verbatim, so bounce/fall velocity is never flattened.
+- Fixed Shift+Wrench Trigger cycling specifically on the Mobs -> Portals transition. PLAYER/MOB is native blockstate data, but Glacier's third PORTAL mode is tile data; the client-side injected wrench path previously cancelled PortalMod's native use without setting that portal flag locally, leaving TriggerTER on the Mob texture. The client now predicts only the portal-mode visual flag immediately, while the server remains authoritative and sends a final render update after both TYPE and portal mode are finalized.
+
+================================================================================
+Glacier 0.1.8 v413 — Gravity Cube Physics + Orbit Rider + Portal Config Repair
+================================================================================
+- Fixed Ice-Pick Frictionless cubes suppressing Gravity Mod Cube Physics' native restitution bounce. While Gravity Mod owns a rigid cube, Glacier no longer restores/carries tangential velocity before or after the rigid-body solve; Frictionless now changes only `CubePhysics#frictionOf` to zero, leaving Gravity Mod's gravity-axis restitution, bounce, contact impulses and solved velocity authoritative.
+- Ice-Pick `ORBITABLE` tagged controllers no longer maintain a separate rider-carry approximation. Tagged orbiters now use OrbitCube's actual shared platform rider assignment/carry path, including one-platform-per-rider selection across the whole orbit set, collision-clipped rider destinations, edge support, Gravity Mod axes, velocity cleanup and network synchronization. This removes the duplicate bob/push-off behavior from standing on tagged orbiting cubes.
+- Fixed Water Cube vs Wire Mesh Cube pass-through with Gravity Mod Cube Physics enabled. Gravity Mod has both `CubePhysics#collectCubes` and a second independent `CubeModelCollisionHelper#collectOtherCubes` model-obstacle pass; Glacier now filters the WaterCube<->WireMeshCube pair from both paths instead of allowing the model helper to reintroduce the collision.
+- Added `/gamerule allowAntlineDuplication`, default `false`. False keeps Glacier's full-block laser-emitter Antline duplicate/ghost-branch repair. True intentionally restores the legacy duplicate-face placement and `AntlineBlock#sideUpdate` re-entry behavior for maps that rely on the exploit.
+- Fixed Shift+Wrench Trigger cycling visually stopping at Players -> Mobs. Portal detection is model-data driven, so changing the third mode now invalidates Trigger model data both when the mode changes and when synced NBT loads; the Portal screen texture can update immediately instead of remaining cached as the Mob texture.
+- Added Tertiary as a first-class independent portal-selection bit everywhere Glacier exposes block-side selective portal configuration: normal/dyed/special/Combination Fizzler portal resets, Clipbrush portal resets, Clipbrush portal-shot blocking, Clipbrush portal-placement blocking, and Antline Indicator fine-grained Clipbrush portal filters. Existing legacy "all portals" saves migrate to Primary+Secondary+Tertiary while explicit old two-bit masks remain exactly two-bit.
+- Tri-Shot Tertiary shots now carry a logical Tertiary context through both client Clipbrush ray clipping and server portal placement even though PortalMod stores Portal 3 as PRIMARY on Glacier's companion UUID. Selective Clipbrush rules therefore distinguish Portal 3 from Portal 1 correctly.
+- Selective Tri-Shot portal resets now track Tertiary survival when updating `LastPortal`, so a remaining Portal 3 can still be represented after Primary/Secondary-only fizzling.
+
+================================================================================
+Glacier 0.1.8 v412 — Adhesion Full-Hitbox Support
+================================================================================
+- Changed Adhesion Gel standing/support detection from a single gravity-foot center point to the player's complete gravity-facing AABB footprint. A player remains attached while any meaningful part of their actual hitbox still overlaps the painted 1x1 gel face, matching the established crouch-overhang behavior instead of dropping Adhesion as soon as the body center crosses a tile edge.
+- The normal-distance check still uses the gravity-facing side of the player hitbox, so this does not turn the whole gel block into a trigger volume or allow support from a body that is no longer physically against the painted plane.
+- Applies uniformly to floor, wall, ceiling, and alternate-Gravity-Mod directions through the shared strict-support path. Crouching keeps only its existing slightly looser normal-distance edge tolerance.
+
+================================================================================
+Glacier 0.1.8 v411 — Clipbrush Entity Light + Adhesion Portal Gravity + WAIT Respawn
+================================================================================
+- Fixed Clipbrush Lighting affecting terrain/block renders while leaving entities dark. The previous entity-light hook targeted `EntityRendererManager#getPackedLightCoords`, but normal world entities obtain their packed light from `EntityRenderer#getPackedLightCoords`; added the missing renderer-level hook so cubes, mobs, items, players and other entity renderers receive the same virtual Clipbrush block-light override. Darkness behavior remains supported and the manager hook is retained for its own call sites.
+- Fixed Adhesion Gel wall/ceiling gravity surviving proximity to, or traversal through, an open portal. Approaching an open portal while Adhesion owns the player now returns Gravity Mod to canonical DOWN while restoring the exact world-space velocity afterward. A confirmed PortalMod traversal defers that gravity reset until PlayerTick END, after PortalMod has completed its in-progress teleport transform, so the reset cannot steal portal/Faith-Plate momentum.
+- Fixed indicator-controlled Cube Droppers in `Wait until all are broken` mode failing to deploy another batch while their indicator remains ON. Glacier's indicator gate incorrectly treated every mode as rising-edge-only and cancelled PortalMod's native reopen call once `wasActive` was already true. WAIT mode now permits a level-driven restart only after the configured batch was fully issued and every released cube is actually gone; `Replace each broken cube` remains edge-driven.
+
+================================================================================
+Glacier 0.1.8 v410 — Dyed Fizzler Emitter Field Contact Repair
+================================================================================
+- Fixed dyed fizzler endpoint/emitter blocks allowing color-filtered cubes to pass through the emitter's own visible fizzler plane. The emitter `entityInside` hook was intentionally empty while dyed/stained/copy-dyed cube scans also explicitly skipped `DyeableFizzlerEmitterBlock`, leaving the endpoint plane with no dyed-cube fizzle path.
+- Added one shared `DyedFizzlerContactUtil` used by both generated dyed field blocks and dyed emitter blocks. The helper resolves the structure controller/mode, applies Same Color vs Other Colors filtering, respects Ice-Pick Fizzler immunity and Fizzle-Proof Cube behavior, and tests the actual PortalMod fizzler plane rather than treating the whole emitter block as field.
+- Restored swept-AABB dyed-fizzler checks for Dyeable Cubes, Stained Glass Cubes and Copy/Klek cubes currently copying a dyed-cube profile. Fast-moving cubes therefore cannot tunnel through the emitter endpoint between ticks.
+- Generated dyed field blocks keep their completed-span/active-connection requirement; this repair does not make orphaned field blocks functional.
+- Normal PortalMod player/portal-gun fizzler scanning is left intact. This pass targets the missing dyed TestElement/cube contact path at the emitter endpoint rather than replacing PortalMod's general Fizzler behavior.
+
+0.1.8 v393 EXPERIMENTAL TRISHOT-29 — CPGS Last-Shot Indicator Match + Spacing
+- Tri-Shot Portal-1-style last-fired indicators now use PortalMod's exact `portalgun_crosshair_dots_*` atlas for all three portal slots. When CPGS tinting is active, Primary/Secondary use CPGS's own `RelaySkinSync#getLocalPortalRgb` path and the exact `portalgun_crosshair_dots_white.png` mask that CPGS uses, including animated portal-skin colors.
+- Removed the separately-authored Glacier Tertiary dot from the renderer path. Tertiary now reuses PortalMod's same circular last-shot marker pixels and Glacier's third-portal CPGS color channel.
+- Moved Primary/Secondary last-shot rings 4 GUI pixels outward and the Tertiary ring 5 pixels upward so the markers sit outside the wider three-way reticle rather than clipping into its arcs.
+
+Glacier 0.1.8 v392 EXPERIMENTAL TRISHOT-28 — Opposite-Portal Compile Fix
+
+- Fixed the remaining v390/v391 Java compile failure in `TriShotPortalRuntime.addSiblingBox`. Minecraft 1.16 `Direction#getNormal()` returns `Vector3i`, which cannot be passed to the `Vector3d(Vector3f)` constructor used by the previous patch. Both existing and requested portal normals now go through PortalMod's own `Vec3(...).to3d()` conversion path.
+- No Faith Plate-specific Tri-Shot re-entry fix has been restored. The v391 Faith Plate revert remains intact.
+- This is a compile-only correction to the directly-opposite Tri-Shot portal placement fix; routing/placement behavior is otherwise unchanged.
+
+================================================================================
+Glacier 0.1.8 v391 EXPERIMENTAL TRISHOT-27 — Faith Plate Revert + Compile Fix
+
+- Removed the v389 Tri-Shot recursive same-tick re-entry special case that had been added specifically for Faith Plate/high-speed bounce-back behavior. PortalMod's original recursive portal candidate logic is restored here; no special Faith Plate/Tri-Shot re-entry suppression remains.
+- Fixed the v390 Java compile error in `TriShotPortalRuntime` by restoring the missing `net.minecraft.util.Direction` import used by the opposite-facing sibling-placement check.
+
+================================================================================
+Glacier 0.1.8 v390 EXPERIMENTAL TRISHOT-26 — Portal/Collision Regression Fix Pass
+
+- Tri-Shot sibling placement protection no longer treats directly-opposite/back-to-back sibling portals as a same-plane bump obstacle. Portals across from one another can now coexist without the companion-UUID protection forcing a bump/fail.
+- Tri-Shot Portal-1-style last-shot HUD now resolves all three indicator colors through Glacier's unified CPGS Tri-Shot appearance record, including active portal-skin color animation. The Tertiary last-shot marker is corrected to the TOP of the three-way ring instead of below it.
+- Water Cube vs Wire Mesh Cube pass-through is now enforced inside Glacier's model-based narrow-phase collision resolver as well as PortalMod's synthetic collision stream/push path. Deep-overlap pair recovery no longer separates or kills momentum for this pair.
+- Portal-gun model-cube ray tracing now ignores Wire Mesh Cube and Dirty Wire Mesh Cube, matching PortalMod's wire-mesh block behavior so portal shots pass through the grate cube.
+- Lowered Laser Catchers now use server-side geometry matching the actual 7x7x3 rendered catcher head. The head hitbox follows FACING + wrench ROTATION for both full and wall/protruding lowered catchers; laser activation tests the moved head instead of the normal catcher's fixed centered aperture.
+- Cube drop stabilization now captures release velocity AFTER PortalMod's original stopRiding computes throw momentum. The fix still removes the tiny drop rotation/position kick but no longer restores the held cube's pre-release zero velocity, so tossing cubes works again.
+- Sendificator destinations now back off from the final laser surface until the cube's physical body is collision-free. Hyperfluid beams ending on floors/walls therefore place the cube in front of the impact surface instead of embedding it in the ground and letting it fall through.
+
+================================================================================
+Glacier 0.1.8 v389 EXPERIMENTAL TRISHOT-25 — Review Changelog Fix Pass
+
+- Fixed `HIDE_FIZZLER_MODE_ICONS_ON_INDICATORS` corrupting Combination Fizzler emitter model states. The client model-state substitution now only rewrites actual dual/secondary indicator blocks, not any block that happens to expose the shared `mode` property.
+- Water Cubes now physically pass through Wire Mesh Cubes (including Dirty Wire Mesh through inheritance), with both the synthetic PortalMod cube collision shape and mutual entity push suppressed for that pair.
+- Water Cube orange Force Deflection Field defaults now include the standalone emitter hardware as pass-through, not only the field plane; Force-Deflection-mode Combination Fizzler emitters receive the same treatment. Existing blacklist config/tags still win.
+- Lowered Laser Catcher now has a lowered, facing-aware collision/selection/occlusion shape instead of inheriting the regular full-block catcher hitbox. The shape follows all six mounted directions; roll rotations preserve the same square occupancy around the face normal.
+- Cube drop stabilization no longer zeroes release velocity. It still restores the release position/orientation history used to prevent the tiny PortalMod drop shift, but restores the captured player throw momentum so cubes can be thrown normally.
+- Portal traversal collision filtering now temporarily removes a cube's synthetic whole-cube collision shape when that cube and a player are both intersecting the same open portal. This prevents half-through collision cubes from pushing the traversing player into the destination wall.
+- Mortality Sensor English tooltip retains the requested wording: `Redstone Resets its signal back to default`.
+- Ice-Pick `ORBITABLE` tagged controllers now carry players standing on their orbiting cubes by the platform's exact per-tick movement, using the existing Orbit rider collision-suppression/support tracking and Gravity Mod-aware support axes.
+- Tri-Shot recursive portal traversal now rejects immediate same-tick re-entry into the exact custom-routed portal just exited. This targets Faith Plate high-speed bounce-back and collinear/directly-opposed Tri-Portal loops without changing normal two-shot Portal Gun recursion.
+- Tri-Shot non-classic HUD arcs now light independently when Portal 1, 2, or 3 is actually placed/alive; they are no longer gated by directed-open state or Primary/Secondary lock mirroring.
+- Restored Portal-1-style `LastPortal` shot indicators to the Tri-Shot HUD. Primary/Secondary use PortalMod's native dot atlases; Tertiary uses matching top-dot atlases generated from PortalMod's own dot pixels and supports the same CPGS tint path.
+- Fixed the Glacier loot-table data error by removing the obsolete `morality_sensitivity_sensor_emitter.json` table that referenced the unregistered `glacier:morality_sensitivity_sensor_emitter` item. The correctly named `mortality_sensitive_sensor_emitter.json` remains.
+- Hyperfluid laser Sendificator transfers no longer treat the beam's intentionally short curved/stepped trace segments as an emitter-mouth obstruction and fizzle the cube in transit. A genuinely solid block directly against the emitter face is still detected before that exemption.
+- Added Klek Cube (`glacier:klek_cube`) using the supplied Klek entity/item textures. It inherits Copy Cube feature sampling and timers but keeps the Klek Copy-Cube geometry/texture instead of visually disguising itself as the sampled cube.
+- Gradle compile was attempted against the supplied PortalMod build scaffold, but the wrapper distribution is not present locally and network access is disabled, so this pass is static/resource validated rather than claiming a successful full Gradle build. All JSON resources parse successfully.
+
+================================================================================
+Glacier 0.1.8 v384 EXPERIMENTAL TRISHOT-20 — CPGS Compile Cleanup
+
+- Fixes the real Gradle compile failure reported after v383.
+- `TriShotCpgsRelayMixin.java` still existed in the source tree even though it had already been removed from `glacier.mixins.json`; because Java compiles every source file, it still referenced the removed `CustomizablePortalGunSkinsCompat.relayTertiaryState()` method and failed compilation. The old relay mixin source is now an inert compatibility tombstone with no Mixin annotations/runtime hooks.
+- `TriShotCpgsPortalSkinScreenMixin` still called the removed `notifyPortalColorsChanged()` helper after Clear. It now calls the current `onTertiarySettingsChanged()` path instead.
+- This does NOT restore Glacier's old CPGS relay piggyback. Primary/Secondary remain 100% native CPGS networking and Tertiary remains on Glacier's separate validated multiplayer channel introduced in v383.
+- No routing, portal rendering, middle-click, HUD, CPGS skin/color semantics, placement, teleportation, or recipe behavior changed.
+
+
+================================================================================
+0.1.8 v374 EXPERIMENTAL TRISHOT-10 — Tertiary Backside/Through-Wall Highlight Parity
+================================================================================
+- Fixed Portal 3 / Tertiary (default Lime) not rendering PortalMod's normal backside/through-wall portal highlight while the Tri-Shot Portal Gun is held.
+- Root cause: PortalRenderer#renderHighlights only accepts portal entities whose gunUUID exactly equals the held Portal Gun UUID. Tri-Shot Portal 1/2 use the root UUID, while Portal 3 is intentionally stored under the deterministic companion UUID, so PortalMod skipped Portal 3's highlight as if it belonged to another gun.
+- Added client-only TriShotPortalHighlightMixin. It preserves PortalMod's original exact UUID comparison and additionally treats companionUuid(root) as the same held Tri-Shot device when the held UUID is a registered Tri-Shot root.
+- This affects only PortalMod's highlight/backside visualization. Portal placement, directed 1->2->3->1 routing, open/closed state, teleportation, middle-click firing, colors, sibling overwrite protection and exit clearance are unchanged.
+- Redirect is require=0 so a renderer bytecode variation cannot prevent the game from loading; on the supplied PortalMod 1.3.1 source the renderHighlights method has exactly one UUID.equals comparison at this check.
+
+================================================================================
+0.1.8 v375 EXPERIMENTAL TRISHOT-11 — Tri-Shot Three-Portal Crosshair GUI
+================================================================================
+- Applied David's supplied Tri-Shot Portal Gun crosshair GUI pack from gui.zip.
+- The supplied 66x99 color textures are interpreted as two 33px state columns (unfilled/filled) and three 33px portal rows: row 0 Tertiary/top arc, row 1 Secondary/right arc, row 2 Primary/lower-left arc. At the normal 33x33 HUD size this composes the Blue + Orange + Lime three-way ring shown in the supplied reference image.
+- Added client-only TriShotPortalGunCrosshairMixin. While and only while a Tri-Shot Portal Gun is held, it replaces PortalMod's normal two-end PortalGunCrosshairRenderer output with Glacier's three-end renderer; ordinary Portal Guns retain PortalMod's original HUD unchanged.
+- Non-classic/state crosshair fill is read independently for all three logical slots: root PRIMARY, root SECONDARY, and companion PRIMARY (Tertiary). Thus Portal 3's arc reflects actual full/partial Tertiary portal presence even though Portal 3 is stored on the deterministic companion UUID.
+- Classic/portalable-surface mode uses PortalMod's existing portalable ray test and fills/unfills all three supplied arcs together. No separate classic dot atlas was supplied, so the Tri-Shot renderer intentionally does not draw PortalMod's two-end LastPortal dot overlay.
+- Primary/Secondary colors use PortalMod's existing gun dyes; Tertiary uses TriShotPortalGun TertiaryColor. All 16 supplied dye-color crosshair textures were added under Glacier resources, so recolored Tri-Shot portals automatically use the matching HUD arc color.
+- PortalMod's existing Primary/Secondary lock crosshair mirroring is preserved. Tertiary has no pair-fallback and therefore shows its actual Portal 3 presence when Tertiary is chain-locked.
+- No Tri-Shot routing, teleportation, portal rendering, placement, middle-click firing, modifier recipe, portal colors, or normal Portal Gun behavior changed.
+
+================================================================================
+0.1.8 v376 EXPERIMENTAL TRISHOT-12 — Compact Directed-State HUD + CPGS Portal Skin Compatibility
+================================================================================
+- Corrected the v375 Tri-Shot crosshair presentation against David's supplied reference screenshots. The same 33x33 source cells from gui.zip are now drawn at 17x17 GUI pixels, centered on one point, instead of the oversized 33x33 v375 draw. Source textures themselves are unchanged.
+- Non-classic/state HUD now reflects each Tri-Shot portal's actual directed OPEN state rather than mere full/partial entity presence. This is important for incomplete sets: with only Portal 1 + Portal 2 placed, Portal 1's arc is enabled because 1->2 exists, while Portal 2's arc uses the disabled column because its required destination Portal 3 is missing. The same logic applies to 2->3 and 3->1.
+- PortalMod's optional classic/Portal-1 crosshair mode remains surface-driven: all three arcs brighten together only when the aimed surface is portalable, preserving the meaning of that PortalMod option.
+- Added optional Customizable PortalGun Skins (CPGS) compatibility without adding a hard dependency. `CustomizablePortalGunSkinsCompat` reflectively calls CPGS's public `RelaySkinSync.getLocalPortalRgb(PortalEnd)` when available. The Tri-Shot HUD uses Glacier's supplied white three-row atlas as a tint mask so CPGS animated/overridden Primary and Secondary portal colors continue to animate on the custom HUD.
+- Portal 3 / Tertiary intentionally uses the CPGS PRIMARY color/skin channel, so the third portal always matches Portal 1's selected CPGS portal skin rather than creating a separate third CPGS skin setting.
+- Added optional `@Pseudo` `TriShotCpgsPortalAliasMixin` targeting CPGS `RelaySkinSync`. When CPGS resolves a Tri-Shot Portal 3 entity, its companion UUID is mapped back to the canonical Tri-Shot root UUID while preserving PortalEnd.PRIMARY. This makes the actual world Portal 3 frame/overlay/animation resolve to the same local or relayed CPGS skin data as Portal 1, including multiplayer relay data when the trio can be identified.
+- Added `TriShotPortalRuntime.getRootUuidForPortal(...)` as the canonical portal-to-root identity bridge for optional integrations. It does not alter routing, placement, teleportation or open/closed state.
+- Normal Portal Guns and CPGS behavior outside the Tri-Shot remain unchanged. Tri-Shot routing, middle-click firing, sibling overwrite protection, closed-exit clearance and modifier recipes are unchanged.
+
+================================================================================
+0.1.8 v377 EXPERIMENTAL TRISHOT-13 — Crosshair Size + Tertiary Vertical Alignment
+================================================================================
+- Tuned only the Tri-Shot Portal Gun HUD presentation after v376 in-game feedback.
+- Increased the supplied three-arc crosshair draw size from 17x17 GUI pixels to 21x21 GUI pixels, a middle ground between v376's too-small presentation and v375's oversized 33x33 draw. Source textures are unchanged.
+- Nudged only the Tertiary / Portal 3 / top-green arc downward by exactly 1 GUI pixel so it visually centers with the Primary and Secondary arcs. Primary and Secondary remain at the shared base center.
+- Directed enabled/disabled state, CPGS tint/skin compatibility, Portal 3 matching Portal 1's CPGS skin, routing, teleportation, middle-click handling, placement protection, recipes, and all normal Portal Gun behavior are unchanged.
+- Overlay contains only TriShotPortalGunCrosshairRenderer.java plus this handoff.
+================================================================================
+0.1.8 v378 EXPERIMENTAL TRISHOT-14 — Native PortalMod Crosshair Scale
+================================================================================
+- Corrected the Tri-Shot HUD scale after direct comparison with PortalMod's original `PortalGunCrosshairRenderer`. PortalMod renders each standard Portal Gun crosshair cell at exactly 33x33 GUI pixels with a -17/-17 center offset.
+- Tri-Shot now uses that exact native 33x33 draw size and -17/-17 offset, drawing David's supplied 33x33 atlas cells 1:1 with no downscaling. This restores the same overall on-screen scale as the default Portal Gun crosshair.
+- The accepted Tertiary / Portal 3 top-green arc alignment correction remains: only Tertiary is nudged downward by 1 GUI pixel.
+- Source textures, directed enabled/disabled state, CPGS tint/skin compatibility, Portal 3 matching Portal 1's CPGS skin, routing, teleportation, middle-click handling, placement protection, recipes, and normal Portal Gun behavior are unchanged.
+- Overlay contains only TriShotPortalGunCrosshairRenderer.java plus this handoff.
+
+================================================================================
+0.1.8 v379 EXPERIMENTAL TRISHOT-15 — Independent CPGS Tertiary Skin + Portal Color Controls
+================================================================================
+- Upgraded Tri-Shot's optional Customizable PortalGun Skins (CPGS) 1.2.0 integration so Portal 3 / Tertiary is independently customizable instead of inheriting Portal 1 / Primary.
+- Added Glacier-owned `TriShotCpgsSettings`, persisted in `portalmod/glacier_trishot_cpgs.properties`, because CPGS 1.2.0 itself only stores Primary/Secondary portal skin IDs and Primary/Secondary custom portal RGB values. Tertiary defaults to Lime and stores its own `tertiarySkin` and `tertiaryColor` values.
+- Added optional `TriShotCpgsPortalSkinScreenMixin` to CPGS `PortalSkinSelectionScreen`. The same CPGS catalog/preview/list is reused; selecting any existing CPGS portal skin and pressing the new `Tertiary` button applies that skin independently to Portal 3. CPGS's existing Clear action also clears the Tertiary selection via `TriShotCpgsPortalSettingsMixin`.
+- Added optional `TriShotCpgsPortalColorScreenMixin` to CPGS `PortalColorOverrideScreen`. A third 75x57 ColorPickerWidget and Tertiary hex field are placed between the existing Primary and Secondary pickers, giving Portal 3 the same slider/hex customization workflow as the first two portals. CPGS's Reset to Default action also resets Tertiary to Lime via `TriShotCpgsPortalColorSettingsMixin`.
+- Reworked `TriShotCpgsPortalAliasMixin`: Portal 3 no longer aliases its appearance to Primary. When CPGS asks `RelaySkinSync` for a Tertiary PortalEntity's portal RGB or portal skin definition, Glacier returns the independently selected Tertiary animated skin/color while leaving ordinary CPGS Primary/Secondary behavior untouched. The override respects CPGS's existing global Portal Colors enable/disable state.
+- Updated `CustomizablePortalGunSkinsCompat` so the Tri-Shot HUD uses the active Tertiary CPGS skin animation/color instead of Primary's RGB. If no Tertiary skin is selected, the independent Tertiary custom RGB is used while CPGS portal-color overrides are enabled; otherwise Glacier falls back to the Tri-Shot gun's normal dye color.
+- Added optional `TriShotCpgsRelayMixin`. CPGS's existing relay protocol is reused rather than replaced: for each registered Tri-Shot root, Glacier sends the companion UUID as a separate virtual Portal Gun whose Primary channel contains the Tertiary color/skin. This lets remote Glacier+CPGS clients resolve Portal 3's independently selected appearance without inventing a third PortalEnd or modifying the CPGS jar.
+- Added `TriShotPortalRuntime.isTertiaryPortal(...)` and a registered-root snapshot helper for optional integrations. These do not change directed routing, placement, open/closed behavior, teleportation or portal identity.
+- Tri-Shot portal routing, middle-click firing, directed open/closed rules, sibling overwrite protection, closed-exit clearance, crosshair geometry/scale, crafting modifier layout and normal PortalMod behavior are otherwise unchanged.
+
+================================================================================
+0.1.8 v380 EXPERIMENTAL TRISHOT-16 — CPGS Tertiary Skin Screen Layout + Assignment Summary
+================================================================================
+- Cleaned up the independent Tertiary skin control added to CPGS `PortalSkinSelectionScreen` in v379 after in-game UI feedback.
+- Removed the standalone Tertiary button from beside CPGS's top mode-filter tabs. The footer is now rebuilt as one coherent five-button assignment row: `Clear | Primary | Secondary | Tertiary | Done`.
+- All five footer buttons fit inside the same original 328px CPGS footer footprint: each is 62px wide with 4px gaps and a 1px outer margin. This preserves the original screen proportions instead of making Tertiary look like a skin-category/filter control.
+- Primary and Secondary still call CPGS's own private `applySelection(PortalEnd)` path reflectively; Clear still invokes CPGS `PortalSkinSettings.clear()` and refreshes its entries; Done still uses the screen's normal close/back behavior. Tertiary writes Glacier's independent `TriShotCpgsSettings.tertiarySkin`.
+- Extended CPGS's right-side skin assignment summary with a fourth line, `Tertiary: <skin name>`, directly under Secondary. The displayed name and animated preview color are resolved from the actual Tertiary CPGS skin definition; no selection shows `None`, and an unresolved catalog ID shows `Unknown`.
+- The footer replacement removes CPGS's original four footer Button instances from all Screen-owned List registrations before adding the five-button row, avoiding duplicate invisible click targets while remaining independent of mapped Screen field names.
+- No CPGS color-picker screen behavior, Tertiary portal rendering, relay sync, Tri-Shot routing, middle-click firing, portal placement, crosshair, teleportation, or normal Portal Gun behavior changed.
+
+================================================================================
+0.1.8 v381 EXPERIMENTAL TRISHOT-17 — CPGS Multiplayer Tertiary Ownership Isolation
+================================================================================
+- Fixed a multiplayer ownership bug introduced by v379's independent CPGS Tertiary relay integration. The old Glacier relay tail iterated every Tri-Shot root known to the client, including roots belonging to other players, and rebroadcast this client's local Tertiary skin/color on those companion UUIDs. Multiple clients could therefore overwrite one another's perceived Portal 3 appearance.
+- Fixed the second half of the same bug in `TriShotCpgsPortalAliasMixin`: a Tertiary PortalEntity previously resolved directly from this client's local `TriShotCpgsSettings` regardless of who owned/fired that portal. Remote Portal 3 could therefore appear as whatever the viewer had selected locally.
+- `CustomizablePortalGunSkinsCompat` now reflects CPGS's own `LOCAL_GUN_UUIDS`/`rememberLocalGun` ownership tracker. Only roots CPGS itself considers local and that Glacier recognizes as Tri-Shot roots are eligible for Glacier's Tertiary relay transmission.
+- The held Tri-Shot crosshair path explicitly marks its root UUID local through CPGS's existing tracker, so the ownership filter does not depend on incidental portal-render calls.
+- Local Portal 3 still uses the local independent Tertiary CPGS skin/color settings.
+- Remote Portal 3 now uses CPGS's existing remote relay maps through the companion UUID's PRIMARY channel with fallback explicitly disabled. If the remote player's Tertiary relay state has not arrived yet, Glacier returns no CPGS override and PortalMod falls back to the portal's normal dye color instead of leaking the viewer's local Tertiary settings.
+- Primary/Secondary CPGS relay behavior is not replaced or reimplemented by Glacier; it remains CPGS's native owner-specific sync path. This patch only corrects Glacier's added third-portal ownership handling.
+- No Tri-Shot routing, teleportation, portal open/closed rules, HUD geometry, CPGS menus, portal placement, middle-click firing, or normal Portal Gun behavior changed.
+
+================================================================================
+0.1.8 v382 EXPERIMENTAL TRISHOT-18 — Authoritative Multiplayer Routing Identity Sync
+================================================================================
+- Fixed a core multiplayer Tri-Shot desync where the integrated-server host saw the correct directed open/closed state and 1->2->3->1 traversal, but remote clients could see/use the same portals as ordinary PortalMod Primary<->Secondary pairs.
+- Root cause: Tri-Shot directed routing depends on `TriShotPortalRuntime.TRI_SHOT_ROOTS`, but that root-UUID registry was process-local and was never synchronized over the network. The host appeared correct because its logical client and integrated server share the same JVM/static set; remote clients are separate JVMs and therefore did not know that another player's root UUID belonged to a Tri-Shot.
+- Added server-authoritative Tri-Shot root tracking separate from the shared runtime set. This is important on integrated servers because the host client can register a held gun locally before the logical server sees it; that client-side registration must not suppress the server's first multiplayer broadcast.
+- `TriShotPortalGun` now registers roots client-locally on the client side, but server-authoritatively on the logical server. Native Primary/Secondary shot handling and Tertiary placement also force the same authoritative server registration path.
+- Added `GlacierNetwork.TriShotRootSyncPacket`. A newly authoritative Tri-Shot root is broadcast to all connected Glacier clients, and joining/respawning/dimension-changing clients receive the complete server root snapshot.
+- Added `TriShotPortalRootSyncHandler` at the Forge lifecycle level. Late joiners receive Tri-Shot routing identity alongside PortalMod's own existing portal-pair/entity synchronization instead of having to hold or personally observe the gun first.
+- Remote clients now run the same `PortalEntity#getOtherPortal()` / `PortalEntity#isOpen()` Tri-Shot mixin routing as the host for every synced root. Therefore visual portal windows, open/closed state, client-side traversal and directed destination lookup all agree across players: 1->2, 2->3, 3->1, with a missing forward destination closing only that source portal.
+- The Glacier main SimpleChannel protocol is bumped from 10 to 11 because this build adds a required routing-identity packet; all multiplayer participants must use the same v382 experimental build.
+- This patch does not change CPGS skin/color payload semantics, portal placement geometry, middle-click firing, crosshair layout, sibling overwrite protection, or normal two-shot Portal Gun routing.
+
+================================================================================
+0.1.8 v383 EXPERIMENTAL TRISHOT-19 — Restore Native CPGS P/S Networking + Glacier-Owned Tertiary Sync
+================================================================================
+- Reworked Tri-Shot CPGS multiplayer appearance synchronization after v379-v382 caused remote players' portal skins to fall back to default dye colors or leak the viewer's local Tertiary appearance.
+- Root design correction: Glacier no longer piggybacks Portal 3 onto CPGS's private relay sockets, LOCAL_GUN_UUIDS ownership tracker, REMOTE_PORTAL_COLORS/REMOTE_PORTAL_SKINS caches, or relay JSON messages. Primary and Secondary are returned completely to CPGS's native multiplayer networking and Glacier does not modify or resend their relay state.
+- Disabled `TriShotCpgsRelayMixin` in `glacier.mixins.json`. The source may remain harmlessly present for overlay compatibility, but it is no longer loaded or invoked.
+- `CustomizablePortalGunSkinsCompat` is now rendering/settings-only for CPGS: it reflectively reads local Primary/Secondary RGB, CPGS's global portal-color enable state, and the CPGS skin catalog. It no longer reflects relay sockets, remote CPGS caches, relay JSON builders, or CPGS local-gun ownership.
+- Added Glacier-owned Tertiary appearance sync on the normal Glacier SimpleChannel. The client sends only `root UUID + CPGS enabled + Tertiary RGB + Tertiary skin ID` for Tri-Shot guns it actually owns. The server validates that the sending player's inventory/offhand contains that Tri-Shot root, stores the appearance, and broadcasts it to every Glacier client.
+- Remote Portal 3 rendering now resolves only from the owner-specific Glacier Tertiary appearance record keyed by the canonical Tri-Shot root UUID. If no synchronized record exists, remote Portal 3 falls back to its ordinary PortalMod dye appearance; it never uses the viewer's local Tertiary settings.
+- Local Tertiary settings still use the same CPGS Portal Skins/Portal Colors UI added in v379-v380. `TriShotCpgsSettings` now notifies Glacier's Tertiary sync instead of forcing CPGS to resend Primary/Secondary relay messages.
+- TriShotPortalGun client inventory ticks mark owned roots locally and deduplicated appearance packets automatically track later CPGS enable/disable changes, RGB changes, and skin changes without touching CPGS networking.
+- Late join, respawn, and dimension-change sync now sends both the authoritative Tri-Shot routing root snapshot and the current server Tertiary appearance snapshot.
+- Glacier main SimpleChannel protocol bumped from 11 to 12. All multiplayer participants must use v383 together.
+- Tri-Shot routing, 1->2->3->1 open/closed semantics, placement protection, middle-click firing, crosshair layout, CPGS menus, Portal 1/2 native skin behavior, and ordinary PortalMod behavior are otherwise unchanged.
+
+================================================================================
+0.1.8 v384 EXPERIMENTAL TRISHOT-20 — CPGS Compile Cleanup
+================================================================================
+- Fixed the two real Java compile errors left after v383's CPGS networking rewrite.
+- Replaced the disabled `TriShotCpgsRelayMixin.java` source with an inert compatibility tombstone so the compiler no longer sees its removed `relayTertiaryState()` call even though the mixin was already absent from `glacier.mixins.json`.
+- Updated the CPGS Portal Skins Clear path to use the current Glacier Tertiary settings-change notification instead of the removed `notifyPortalColorsChanged()` method.
+- This build does not restore the old CPGS relay piggyback. Primary/Secondary remain native CPGS and Tertiary remains on Glacier's separate validated sync introduced in v383.
+
+================================================================================
+0.1.8 v385 EXPERIMENTAL TRISHOT-21 — Unified Tri-Shot CPGS Multiplayer Appearance Sync
+================================================================================
+- Fixed the remaining multiplayer appearance failure where Portal 3 / Tertiary displayed the correct remote CPGS skin but Portal 1 / Primary and Portal 2 / Secondary fell back to their normal Blue/Orange PortalMod appearance for other players.
+- Root design change: one Tri-Shot gun no longer splits its portal appearance across two unrelated network systems. Normal two-end Portal Guns still use CPGS's native relay unchanged, but Tri-Shot Primary, Secondary and Tertiary are now all synchronized over Glacier's owner-validated Minecraft server channel.
+- Expanded Glacier's Tri-Shot CPGS payload from only Tertiary to one authoritative record per root UUID containing: global CPGS portal-color enabled state, Primary RGB, Secondary RGB, Tertiary RGB, Primary skin ID, Secondary skin ID and Tertiary skin ID.
+- The sending client only publishes records for Tri-Shot roots it actually owns. The server continues to validate ownership against the player's Tri-Shot item UUID before storing/broadcasting the appearance. Late join, respawn and dimension-change snapshots now resend the complete three-end appearance record.
+- `TriShotCpgsPortalAliasMixin` now intercepts CPGS portal RGB/skin lookup for every portal that Glacier identifies as a Tri-Shot slot. Portal 1 resolves slot 1, Portal 2 slot 2 and Portal 3 slot 3 from the same owner/root record. Non-Tri-Shot Portal Guns are not intercepted and remain fully native CPGS.
+- Added `TriShotPortalRuntime.getTriShotPortalSlot(...)` returning 1/2/3/0 so optional CPGS rendering can identify the logical portal end without inventing a third `PortalEnd` enum value.
+- `CustomizablePortalGunSkinsCompat` now reflectively reads CPGS's local Primary/Secondary configured RGB and skin IDs, combines them with Glacier's independent Tertiary settings, deduplicates the resulting full appearance snapshot, and resolves animated skin colors locally on every receiving client from the synchronized skin IDs.
+- CPGS Primary/Secondary skin/color setting changes now notify Glacier's Tri-Shot snapshot path as well. Inventory ticks still recompute a deduplicated signature, so settings remain synchronized even if an optional UI/mixin notification path is missed.
+- Glacier main SimpleChannel protocol bumped from 12 to 13. Every multiplayer participant must run v385 together.
+- Directed routing/open state, middle-click firing, Portal 3 placement identity, crosshair, CPGS UI layout, and ordinary Portal Gun CPGS networking are otherwise unchanged.
+
+
+=== Glacier 0.1.8 v386 EXPERIMENTAL TRISHOT-22 ===
+- Fixed the remaining multiplayer CPGS appearance desync for ordinary/single Portal Guns after Tri-Shot itself was confirmed correct in v385.
+- Normal Portal Gun mechanics/routing are unchanged. This is appearance synchronization only.
+- Added a Glacier owner-keyed two-end CPGS sync for ordinary Portal Gun UUIDs: Primary RGB/skin and Secondary RGB/skin.
+- Client scanner publishes only PortalGun items actually present in the local player's inventory/offhand, excluding Tri-Shot (which retains its existing three-end v385 path). Payloads are deduplicated by UUID/settings signature.
+- Server validates the sender owns the exact normal Portal Gun UUID before storing/rebroadcasting the appearance record. Late join/respawn/dimension-change snapshots include normal Portal Gun appearance records.
+- CPGS world render lookup now uses Glacier's synced record for an ordinary Portal Gun only when a record for that exact gun UUID exists; otherwise native CPGS behavior remains the fallback.
+- Tri-Shot Primary/Secondary/Tertiary owner sync from v385 is unchanged.
+- Glacier network protocol bumped 13 -> 14; all multiplayer participants must run v386.
+
+================================================================================
+0.1.8 v387 EXPERIMENTAL TRISHOT-23 — Tertiary Fizzler Reset + Crosshair/Tooltip Polish
+================================================================================
+- Fixed normal/default PortalMod/Glacier fizzlers leaving Tri-Shot Portal 3 / Tertiary alive. `PortalResetUtil` now treats the normal BOTH Primary+Secondary reset mask as a full Tri-Shot reset and also cancels/removes the companion-UUID PRIMARY entity used for Portal 3. Primary-only or Secondary-only selective fizzler configurations remain selective and do not implicitly remove Tertiary.
+- Fixed the Tri-Shot disabled/grey crosshair visibly jumping one pixel to the right. The supplied 66x99 atlases have every disabled left-column arc authored one source pixel farther right than its enabled counterpart; the renderer now applies a -1 GUI-pixel X correction only while drawing a disabled arc. Enabled positioning, 33x33 native PortalMod scale, and the accepted +1 Y Tertiary nudge are unchanged.
+- Reworked the Tri-Shot Portal Gun tooltip to use Glacier's standard `§7Hold §6CTRL§7 for info` collapsed prompt instead of PortalMod's plain modifier prompt.
+- Expanded CTRL now keeps PortalMod's normal gray Portal Gun description/crafting style, inserts a gray `- Middle Click fires the Tertiary portal` line, and adds the missing gray `  - Dye below the Portal Gun to change the Tertiary Portal color` crafting line beneath the normal left/right dye rule. The custom color summary remains visible above the CTRL prompt.
+- Multiplayer routing and all v385-v386 CPGS/network synchronization are unchanged.
+
+================================================================================
+0.1.8 v388 EXPERIMENTAL TRISHOT-24 — Auto Portal + /portal Tertiary Support
+================================================================================
+- Extended PortalMod Auto Portals with a Glacier-owned persistent third mode when linked to a Tri-Shot Portal Gun. PortalMod's `PortalEnd` enum is not modified; the Auto Portal tile stores an independent logical mode `0=Primary, 1=Secondary, 2=Tertiary` plus the Tri-Shot Tertiary color.
+- Wrench-linking an Auto Portal with a Tri-Shot in the offhand now stores the canonical Tri-Shot root UUID and all three dye colors. Unlocked guns retain PortalMod's normal initial Secondary choice; a locked Primary/Secondary/Tertiary Tri-Shot starts the Auto Portal on that corresponding mode.
+- Once linked to a Tri-Shot, the Auto Portal's normal no-gun Wrench cycle is `Primary -> Secondary -> Tertiary -> Primary`. Existing close-first behavior is preserved: if that Auto Portal currently owns an opened portal, the first Wrench interaction closes it before the next interaction changes mode.
+- Auto Portal Tertiary placement uses `PortalEnd.PRIMARY` on `TriShotPortalRuntime.companionUuid(root)`, so it is the real directed Portal 3 and participates in the existing 1->2->3->1 routing/open-state, sibling placement protection, fizzler reset and multiplayer root sync. The Auto Portal's emissive color strips use the selected Tertiary dye while in Tertiary mode.
+- Tri-Shot Auto Portal state is included in the Auto Portal tile's save/update NBT (`GlacierTriShot`, `GlacierTriShotMode`, `GlacierTertiaryColor`) and saved links re-register their root with the existing authoritative Tri-Shot routing sync.
+- Re-linking the same Auto Portal with an ordinary Portal Gun clears the Glacier Tri-Shot extension state and returns the block to PortalMod's native two-end behavior.
+- Extended PortalMod's existing `/portal` command tree without replacing `PortalCommand`: `/portal open <uuid> tertiary <color> <pos> <face> <direction>` now places Portal 3 on the deterministic companion UUID and registers the supplied UUID as a Tri-Shot root; `/portal close <uuid> tertiary` removes only Portal 3.
+- Enhanced PortalMod's existing `/portal close <uuid>` behavior for registered Tri-Shot roots so the no-end form closes Primary, Secondary and Tertiary together. `/portal close <uuid> primary|secondary` remains selective, and PortalMod's existing `/portal close all` already covers companion UUID entries naturally.
+- Added Auto Portal actionbar text `Set Portal Mode to Tertiary`.
+- No CPGS appearance/network payloads, Glacier network protocol, Tri-Shot gun firing controls, crosshair, fizzler behavior, normal Portal Gun routing, or v385-v386 multiplayer appearance sync changed in this build. Glacier SimpleChannel protocol remains 14.
+
+
+[v394 EXPERIMENTAL TRISHOT-30]
+- Tri-Shot last-shot indicator positioning adjusted again from in-game feedback:
+  - Primary ring moved +8 px right and +8 px down from the previous placement.
+  - Secondary ring moved +2 px right and +2 px down from the previous placement.
+  - Tertiary top ring left unchanged.
+- Fixed washed-out/greyed CPGS last-shot indicator colors by swapping the PortalMod off-white dots mask for a Glacier full-bright white copy that preserves the exact PortalMod/CPGS dot shape and UV layout while allowing the synchronized portal RGB to display at full intensity.
+
+
+[v395 EXPERIMENTAL TRISHOT-31]
+- Reworked Tri-Shot portal placement to use PortalMod's stock portal-placement geometry exactly. Removed Glacier's custom sibling-portal AABB injection, which was changing legal placement behavior in tight corners, perpendicular walls, and directly opposite arrangements.
+- Portal 3 now participates in PortalMod's existing same-gun rules only at the identity layer: its deterministic companion UUID is treated as the same logical gun for native portal bumping and foreign-overwrite protection. Surface validation, portal bounds, bump reactions, texel snapping, collision checks, and legal corner/opposite-wall placements are now all left to unmodified PortalPlacer behavior.
+- Primary, Secondary, and Tertiary retain independent slots/routing; the third portal behaves like another portal from the same gun rather than introducing a separate placement solver.
+
+
+[v396 EXPERIMENTAL TRISHOT-32]
+- Tri-Shot crosshair last-shot Primary indicator position adjusted again from in-game feedback.
+  - Primary ring moved an additional +10 px right and +6 px down from the v395 position.
+  - Effective Primary indicator offsets are now X=14 and Y=14 relative to the base PortalMod crosshair origin.
+- Secondary and Tertiary indicator positions unchanged in this pass.
+
+
+[v397 EXPERIMENTAL TRISHOT-33]
+- Fixed Tri-Shot classic-crosshair last-shot indicators becoming stuck grey after the v394 full-bright mask experiment.
+- Primary/Secondary last-shot rings now mirror CPGS's real PortalGunCrosshairPortalColorMixin path directly: every frame they query RelaySkinSync#getLocalPortalRgb for the current PortalEnd, bind PortalMod's own portalgun_crosshair_dots_white.png when CPGS supplies a color, reset RenderSystem global color to white, disable blending exactly like PortalMod renderCrosshairDot, and apply the live CPGS RGB as vertex color. This restores live/animated CPGS color changes instead of using a stale or multiplied HUD tint.
+- Tertiary keeps Glacier's synchronized third-slot RGB but now uses the same PortalMod white-dot atlas and render-state sequence as the two native CPGS portal ends.
+- Indicator positions from v396 are unchanged.
+
+
+[v398 EXPERIMENTAL TRISHOT-34]
+- Tri-Shot crosshair last-shot Primary indicator position adjusted again from in-game feedback.
+  - Primary ring moved 4 px left and 4 px down from the v397 position.
+  - Effective Primary indicator offsets are now X=10 and Y=18 relative to the base PortalMod crosshair origin.
+- Secondary and Tertiary indicator positions unchanged in this pass.
+
+
+[v399 EXPERIMENTAL TRISHOT-35]
+- Tri-Shot crosshair last-shot Primary indicator position adjusted again from in-game feedback.
+  - Primary ring moved 2 px left and 4 px down from the v398 position.
+  - Effective Primary indicator offsets are now X=8 and Y=22 relative to the base PortalMod crosshair origin.
+- Secondary and Tertiary indicator positions unchanged in this pass.
+
+
+[v400 EXPERIMENTAL TRISHOT-36]
+- Tri-Shot crosshair last-shot Primary indicator position adjusted again from in-game feedback.
+  - Primary ring moved 3 px left and 2 px up from the v399 position.
+  - Effective Primary indicator offsets are now X=5 and Y=20 relative to the base PortalMod crosshair origin.
+- Secondary and Tertiary indicator positions unchanged in this pass.
+
+
+[v401 EXPERIMENTAL TRISHOT-37]
+- Adhesion Gel now yields to an open portal occupying the same painted face instead of acquiring the player before PortalMod traversal.
+- Ceiling Adhesion acquisition now scans the player's full swept body for the gravity-opposite face, allowing DOWN-gravity players to stick to Adhesion Gel ceilings on impact.
+- Ice-Pick ORBITABLE tagged cube rider carry now detects support using the cube's authored/model physical bounds (including rotated Gravity Mod bodies) instead of only PortalMod's legacy centered entity AABB.
+- Frictionless Ice-Pick cubes now preserve tangential motion inside Gravity Mod CubePhysics when the rigid-body solver is merely damping the same movement direction; real blocking/redirection collisions remain authoritative.
+- Lowered Laser Catcher visual beams no longer receive the regular catcher's extra VISUAL_OVERLAP sink, so the beam stops at the thin lowered catcher hit instead of rendering too far inside the model.
+- Water Cube water-contact sampling now uses the exact physical/model body bounds, including rotated Gravity Mod cubes, and continues to treat tagged flowing water as dissolving water.
+- Water Cube pass-through now recognizes Gravity Mod's active CubePhysics collision context for tagged pass-through blocks.
+- Gravity Mod's relative entity-collision stream now explicitly removes Water Cube <-> Wire Mesh Cube broad AABBs so enabling Gravity Mod physics cannot reintroduce that collision.
+
+
+[v402 EXPERIMENTAL TRISHOT-38]
+- Fixed Klek Cube being registered as an item/entity but not actually spawnable.
+  - Registered `EntityInit.KLEK_CUBE` with PortalMod cube attributes during `EntityAttributeCreationEvent`; without an attribute map the LivingEntity-backed Klek Cube could not be instantiated normally from its spawn item.
+  - Added Klek Cube to the Cube Dropper selection ordering beside Copy Cube.
+  - Klek Cube dropper snapshots now use the same configurable Copy-Cube timer NBT path, while still retaining Klek's no-visual-copy behavior.
+
+
+================================================================================
+Glacier 0.1.8 v405
+
+- Tri-Shot is now treated as finished/stable; new revision headings no longer carry the EXPERIMENTAL TRISHOT suffix.
+- Portal traversal no longer arms Adhesion Gel portal-exit prediction for every player crossing. Adhesion tracking is now opt-in only when the player is already adhesion-controlled or actually adjacent to Adhesion Gel, removing Glacier from ordinary PortalMod momentum handling. A two-tick post-teleport reacquire guard also prevents gel-on-both-portals from immediately pivoting the player back into the portal plane / camera-clipping the screen grey.
+- DOWN-gravity ceiling Adhesion acquisition now scores the full head-contact sweep (instead of the lower-body sweep) and accepts normal walking/contact speeds, so players do not need to fly hard into the ceiling to stick.
+- Resize Cubes under Gravity Mod CubePhysics now rotate their rendered rigid body around the live scaled AABB center, fixing the remaining bottom/orbit pivot left after the other cube render-pivot fixes.
+- Ice-Pick FRICTIONLESS now recognizes Gravity Mod CubePhysics ownership even when the rigid body does not report vanilla onGround; tangent velocity is restored only when the solver has not produced meaningful gravity-axis bounce/fall motion.
+- Water Cube / Wire Mesh Cube pass-through now removes Gravity Mod's rotated/expanded entity collision shape by overlap, not only by exact legacy-AABB equality.
+- Ice-Pick ORBITABLE rider capture now uses a larger model-aware support envelope and Gravity Mod-specific support tolerances so riders standing on orbiting tagged cubes are carried with them like Orbit Cube platforms.
+- Full-block Lowered Laser Catchers once again have a genuinely full-block housing collision/ray shape plus the rotated protruding catcher head. Lasers can no longer pass through the visible housing just because they miss the activation head.
+- Roof-mounted (FACING=DOWN) Lowered Laser Catcher EAST/WEST head geometry is mirrored to match the renderer, fixing the swapped laser hit/activation position.
+- Removed Antline network repowering from AntlineBlock#getConnectionType. Connection queries are now side-effect free; repowering remains in the post-sideUpdate path. This targets the full-block Laser Emitter ghost/duplication branches that disappeared only after wiring the front/back face.
+
+
+[v404]
+- Tri-Shot remains finished/stable; experimental Tri-Shot naming is retired.
+- Portal momentum regression: removed Glacier's PortalEntity Clipbrush traversal redirect from the active mixin list so ordinary PortalMod recursive traversal uses PortalMod's native movement/collision path unchanged. Adhesion portal handling now only clears Glacier state and never rewrites portal velocity.
+- Adhesion + portals grey-screen regression: open portals now win ownership of a painted face in strict support as well as acquisition scans. If an already-adhered player reaches an open portal plane, Glacier releases Adhesion bookkeeping while preserving gravity, velocity and position and blocks immediate reacquisition for three ticks.
+- Ceiling Adhesion: ordinary DOWN-gravity jump input is no longer treated as a detach unless Adhesion is already active; opposite-ceiling acquisition now accepts the full swept body while jumping into the painted ceiling.
+- Resize Cube + Gravity Mod: custom resize renderers now bypass the generic feet/base rotation path and apply Gravity Mod rigid-body orientation around Glacier's scaled rigid-body/model center.
+- ORBITABLE-tagged cubes: rider carry now mirrors the native Orbit Cube contract with collision-clipped future rider placement plus authoritative server movement sync.
+- Frictionless + Gravity Mod: restores tangential glide even when CubePhysics damps the returned tangent completely to zero, while preserving real wall collisions; persistent tangent carry prevents solver damping from accumulating across ticks.
+- Water Cube + Wire Mesh Cube + Gravity Mod: Water/Wire-Mesh collision suppression is now applied at ICollisionReader#getEntityCollisions, the stream CubePhysics actually consumes, with model/rigid bounds overlap matching rather than legacy AABB identity only.
+- Lowered Laser Catcher: rebuilt collision/ray geometry from the authored full model, including the solid rear housing, frame rails, rotating 7x7x3 head and protruding neighboring-cell geometry. Laser ray tracing now probes that exact shape instead of passing through the visible block until the activation square. Roof-facing EAST/WEST transforms use the corrected authored orientation.
+- Antline duplication around full-block laser emitters: removed the recursive sideUpdate tail refresh that mutated the antline side map while PortalMod was rebuilding it; PortalMod now owns the side-map rebuild without Glacier re-entry.
+
+
+[v405]
+- Fixed the v404 compile regression in PortalModCollisionReaderCubeFilterMixin.
+- The Gravity Mod Water Cube/Wire Mesh collision query returns its matched partner as Entity even though the predicate guarantees WaterCube/WireMeshCube. ModelCubeCollisionResolver#getPhysicalBounds requires Cube, so the v404 code passed the compile-time Entity type directly and javac rejected it.
+- The partner is now runtime-checked/cast to Cube before requesting model-physics bounds. No behavior change beyond making the intended Gravity Mod pass-through fix compile.
+
+================================================================================
+Glacier 0.1.8 v406 — Gravity Mod / Adhesion / Lowered Laser Geometry Repair
+================================================================================
+- Reworked ceiling Adhesion acquisition around the player's gravity-relative HEAD instead of treating the entire player/body sweep as a ceiling trigger. Ground jumps, Faith Plate launches, and portal-exit launches can now acquire a painted ceiling from actual leading-head contact.
+- Fixed the immediate ceiling-Adhesion kick-off caused by the same held jump input being interpreted as a detach command one tick after attachment. A jump-driven attach must see the jump key released before a later jump can detach it.
+- Removed the global post-portal Adhesion no-attach timers. Open portal faces themselves are excluded geometrically, while a different painted face hit immediately after exiting a portal remains eligible. Portal-exit movement now participates in the same head-impact acquisition pass.
+- Replaced the old post-CubePhysics Frictionless velocity restoration with a direct Gravity Mod CubePhysics#frictionOf compatibility hook. Frictionless cubes now feed a zero Coulomb-friction coefficient into Gravity Mod's rigid-body solver while preserving normal collision impulses.
+- Added a direct Gravity Mod CubePhysics#collectCubes filter for Water Cube vs Wire Mesh Cube. Gravity Mod was adding PortalMod cubes a second time as rigid OBB obstacles after Glacier had already filtered the ordinary entity-collision stream; that second obstacle path now omits the intentional Water/Wire-Mesh pass-through pair.
+- Resize Cube rigid-body rendering now compensates its center-pivot translation for the outer Pehkui render scale. The rigid center is converted back into pre-Pehkui local render coordinates so scaled Resize Cubes rotate around their physical/model center instead of orbiting a scale-multiplied anchor.
+- Player support on Gravity Mod-rotated model cubes now uses exact OBB foot probes instead of the rotated cube's broad world AABB. Exact model support establishes onGround and removes only velocity into the supporting face, allowing all upward-facing sides of a rotated model body to be stood/walked on without broad-box push/sputter.
+- Gravity Mod's legacy Cube support fallback no longer re-adds a broad AABB for a Cube that has a Glacier model-collision profile during its alternate-gravity support path.
+- Split full Lowered Laser Catcher geometry into physical collision and laser-interaction shapes. The protruding catcher head and glass are no longer player-standing collision surfaces; housing/frame remain solid. Lasers now ray-test the authored front/rear glass panes and cannot pass through them.
+- Corrected the roof-facing-down full Lowered Laser Emitter EAST/WEST aperture mapping. EAST now uses the EAST offset and WEST uses WEST instead of the previous mirrored opposite offset.
+- Orbitable tagged-cube rider carry was left intact from v405 because in-game testing confirmed it working.
+
+
+================================================================================
+Glacier 0.1.8 v407 — Lowered Catcher Stock Collision Restoration
+
+- Restored the full lowered Laser Catcher collision footprint to the exact original Laser Catcher shape: one complete 16x16x16 block plus a 1-pixel slab protruding from the laser-catching/front face, for a 17x16 face-depth footprint on the facing axis.
+- Lowered catcher wrench ROTATION no longer changes the physical block collision. Rotation still moves the actual activation aperture/head logic, while the body collision remains the same stock catcher footprint.
+- Lowered catcher laser-ray blocking now uses that same original 17-pixel-deep catcher body, so rays cannot pass through the visible glass/full block when they miss the activation aperture.
+- Removed the v404-v406 model-derived rail/housing/glass/head collision approximation for the full lowered catcher; the decorative protruding head is no longer its own standable collision surface.
+
+
+[v408]
+- Restored `AdhesionGelMovementClampMixin` as an intentionally empty compatibility mixin because `glacier.mixins.json` still references that class; deleting only the Java file causes a Mixin PREPARE/ClassNotFound startup crash.
+- Removed all movement interception from that mixin. It no longer injects into `PlayerEntity#maybeBackOffFromEdge`, no longer calls `AdhesionGelGravityHandler.clampAdhesionMovement`, and no longer writes Gravity Mod backed-off movement. Portal, Faith Plate, and other launch momentum are therefore not modified by this mixin.
+
+
+================================================================================
+Glacier 0.1.8 v409 — Native Portal/Faith-Plate Momentum Ownership
+================================================================================
+- Restored the full pre-v408 `AdhesionGelMovementClampMixin` implementation byte-for-byte from v407. The v408 no-op test did not change the portal/Faith-Plate momentum loss, so removing that Adhesion edge-clamp was not the fix.
+- Compared Glacier's copied `PortalEntity` and `LivingEntityMixin` against PortalMod's actual 1.3.1 release source immediately before the 1.3.1 version bump; both copies are byte-identical to upstream. The regression is not a stale/re-written PortalMod teleport or launched-travel implementation inside Glacier.
+- Found the concrete portal momentum bug in `ModelCubeMovementClipMixin`: it stored the player's movement at `Entity#move` HEAD, PortalMod then legitimately rotated/transformed that vector inside its `maybeBackOffFromEdge -> PortalEntity.teleportEntity(...)` redirect, and Glacier later compared the POST-portal vector against the PRE-portal vector in `finishClippedMovement`. Glacier falsely interpreted the portal's direction change as collision clipping and cancelled velocity into that calculated difference.
+- Added a separate `modelCollisionResponseBaseline` captured at `Entity#collide` HEAD, after PortalMod has already transformed portal movement. Glacier now compares only the vector entering Glacier's own collision pass against the vector leaving Glacier's own collision pass. A portal rotation by itself therefore produces zero synthetic collision response and cannot bleed launch speed.
+- Added `PortalModNativeMomentumGuard`, a read-only ownership gate. It never writes velocity. It recognizes PortalMod's live `Flingable` state and also marks the first few ticks after confirmed portal/Faith-Plate events on both client and server.
+- PortalMod's native movement contract was traced end-to-end: Faith Plates set velocity and `Flingable=true`; vertical-to-horizontal portal flings also set `Flingable=true`; PortalMod's LivingEntity travel mixin uses that state to preserve launched momentum.
+- While PortalMod owns ballistic player movement, Glacier's unrelated model-Cube/platform helpers stand down: model-Cube player sweep/recovery, model-Cube broad-AABB replacement, Orbit rider carry/support/sneak-edge handling, buoyant-cube rider carry, and Gravity Mod's model-Cube support replacement. Explicit Clipbrush boundaries and actual gel contact remain functional instead of being globally disabled.
+- `PortalTeleportPacketFastFieldContinuityMixin` now marks the same ownership window server-side when PortalMod receives its client-predicted teleport packet.
+- Adhesion's original edge/corner code is fully restored. This pass fixes the false PRE-portal-vs-POST-portal collision comparison rather than weakening Adhesion.
+
+================================================================================
+Glacier 0.1.8 v430 — Tri-Shot Two-Shot Tooltip Last-Fired Slot
+================================================================================
+- Generalized the non-CPGS Tri-Shot Portal-colors tooltip's live last-fired display slot to every two-shot lock combination.
+- Primary + Secondary keeps the existing mapping: `Primary & Secondary & last-fired Primary/Secondary`.
+- Primary + Tertiary now uses the locked Secondary/middle slot as the live indicator: `Primary & last-fired Primary/Tertiary & Tertiary`.
+- Secondary + Tertiary now uses the locked Primary/first slot as the live indicator: `last-fired Secondary/Tertiary & Secondary & Tertiary`.
+- Tertiary firing already writes `LastPortal=2`; the tooltip now consumes that state for the two combinations that include Tertiary.
+- Single-shot solid-colour display, all-three display, no-shot Locked display, custom dye colours, and CPGS rendering/colour ownership are unchanged.
+
+=== v431 — Tri-Shot tertiary-only firing hotfix (2026-09-19) ===
+- Fixed a major Tri-Shot lock interaction where Tertiary could not fire when Primary and Secondary were both locked.
+- Root cause: Glacier places Tertiary as PRIMARY on a deterministic companion gun UUID. The temporary proxy ItemStack was copied from the real Tri-Shot and inherited GlacierPortalFireMask / GlacierClipbrushPortalLockMask, so PortalGunChannelLockMixin incorrectly rejected the proxy's internal PRIMARY placement whenever the real gun was effectively Tertiary-only.
+- TriShotPortalRuntime now strips only Glacier's user-facing fire-mask overlays from the temporary companion proxy after the real gun's TERTIARY permission has been validated.
+- This preserves all intended locking: a genuinely locked Tertiary still cannot fire, while Tertiary-only and Clipbrush-induced Tertiary-only configurations can place Portal 3 normally.
+
+
+================================================================================
+Glacier 0.1.8 v432 — Clipbrush Persistent Portal-Gun Locks Become Per-Gun Entry Events
+================================================================================
+- Fixed Persistent Clipbrush portal-gun locking being stored as a player-wide mask. That old design caused every Portal Gun/Tri-Shot picked up after entering a Persistent lock zone to become locked even though that gun never crossed the boundary.
+- Persistent mode is now edge-triggered and item-scoped: when the player ENTERS a Persistent zone, Glacier snapshots the Portal Guns/Tri-Shots currently in main inventory/offhand and applies that zone's Lock/Unlock bits directly to those individual guns' GlacierPortalFireMask.
+- Guns acquired after the player is already inside a Persistent zone are left unchanged. Re-entering the zone later applies the rule to whichever guns are present at that new entry.
+- Persistent Lock removes the selected shot bits from each affected gun; Persistent Unlock adds the selected shot bits back. The resulting state stays on that specific gun after leaving the zone.
+- Because Persistent state now lives in the gun's normal Hammer-authored fire mask, the Hammer can immediately unlock/reconfigure a previously zone-locked gun. The zone will not force that edit back until the player actually exits and re-enters a Persistent boundary.
+- While-Inside mode is intentionally unchanged as a live per-player overlay: any gun held/picked up while inside receives the temporary lock, and the overlay clears when leaving.
+- The obsolete GlacierClipbrushPersistentPortalLockMask player NBT is now actively discarded on tick/login/clone cleanup so older v426-v431 saves cannot recreate the global-lock bug.
+
+================================================================================
+Glacier 0.1.8 v433 — Physical Portal-Gun UUID Editing / AutoPortal Type Safety / Held-Cube Collision
+================================================================================
+- Fixed physical 2-portal Portal Guns being accidentally promoted to Tri-Shot routing when their UUID was pasted into an AutoPortal and Tertiary mode was selected.
+- AutoPortal UUID channels are now type-aware on the server. If the linked UUID belongs to a normal Portal Gun in the editing player's inventory, Glacier uses native PRIMARY/SECONDARY routing only and clears stale Tri-Shot-root registration left by older builds. A physical UUID only receives Tertiary routing when Glacier actually knows that UUID belongs to a Tri-Shot. Legacy named mapper channels retain explicit Tertiary support.
+- Added authoritative Tri-Shot-root removal sync. Server/client routing registries can now forget a UUID that older Glacier builds incorrectly promoted; Glacier network protocol bumped from 14 to 15 for the packet-format change.
+- Replaced the Portal Gun Hammer GUI's Copy Channel button with a directly editable Portal Gun UUID text field. The field shows PortalMod's real canonical gunUUID (36-character UUID), supports normal text copy/paste, and valid edits are sent to the server while the screen remains open.
+- UUID edits now change the physical Portal Gun/Tri-Shot's real `gunUUID`, not a Glacier alias. Existing portals/scheduled placements under the old identity are closed before switching identities; Tri-Shot runtime ownership is moved from the old UUID to the new UUID.
+- AutoPortal Hammer GUI keeps its editable channel/UUID field as the paste target; the old Hammer-local Copy/Paste Channel button flow is no longer used by the UI. Existing stored Hammer channel NBT remains tolerated for backwards compatibility.
+- Fixed held PortalMod cubes becoming walkable/jumpable moving platforms for their own holder under Gravity Mod despite `doCubeHopping=false`.
+- With `doCubeHopping=false` (default), a cube that is currently a passenger of/held by a player is suppressed only for collision/support against that same holder across Glacier's model movement sweep, standing support, sneak-edge support, player recovery, Gravity-Mod entity collision stream replacement, PortalMod synthetic cube shapes, and mutual push handling.
+- `doCubeHopping=true` intentionally restores the held-cube hopping behavior.
+
+================================================================================
+Glacier 0.1.8 v434 — PortalMod Fizzler Linkage / ApertureProps Cable Compatibility
+================================================================================
+- Fixed Glacier's default PortalMod Fizzler linkage mixin bypassing third-party activation logic such as ApertureProps/Lex cable-box fizzler disabling.
+- Root cause: `FizzlerEmitterLinkedIndicatorMixin` injected cancellably at `FizzlerEmitterTileEntity#tick` HEAD, reimplemented PortalMod's ordinary indicator/default-on logic itself, and then called `ci.cancel()` on every path. That prevented PortalMod's real `handleAntlineActivation()` path—and any addon mixins modifying it—from executing at all.
+- Reworked the mixin into a non-cancellable TAIL compatibility override. PortalMod's native tick and addon activation hooks now run first and remain authoritative whenever no Glacier Linkage Indicator actually controls the emitter pair.
+- Glacier Linkage Indicators on stock PortalMod Fizzlers remain functional: when `LinkageIndicatorHelper` resolves an actual linked power provider, Glacier applies that linked group's desired state after the native/addon tick.
+- Removed Glacier's duplicated ordinary-indicator scan/default-on implementation from this mixin. Normal Antline Indicators, Cable Boxes, and other third-party activation extensions are no longer shadowed by a second Glacier copy of PortalMod's activation decision tree.
+- Linkage Indicator precedence is intentionally preserved only when a real Glacier linked-power provider exists; otherwise Glacier does nothing to the emitter's activation for that tick.
+
+================================================================================
+Glacier 0.1.8 v436 — Stock Fizzler Linkage Sound-Spam / Indicator Arbitration Fix
+================================================================================
+- Fixed stock PortalMod Fizzlers controlled by Glacier Linkage Indicators repeatedly toggling on/off every tick and spamming activation/deactivation sounds after the v434 cable-box compatibility rewrite.
+- Root cause: v434 correctly stopped cancelling `FizzlerEmitterTileEntity#tick`, allowing PortalMod/addon activation logic to run, but native activation could still request the opposite state before Glacier's TAIL linkage override restored the linked state. `setActive(...)` therefore executed twice every tick and played both transition sounds.
+- Added a narrow `FizzlerEmitterTileEntity#setActive(...)` guard: when and only when `LinkageIndicatorHelper` resolves a real linked power provider for that stock fizzler pair, requests that conflict with the linkage-owned state are cancelled before field mutation/sound playback.
+- Requests that agree with the linkage state remain allowed, and Glacier's existing TAIL hook still performs the one real transition when the linked indicator state actually changes.
+- When no Glacier Linkage Indicator owns the pair, the guard is a complete no-op, so PortalMod's native indicators and ApertureProps/Lex cable-box activation remain fully functional.
+- Applies to all Glacier linkage power-provider variants recognized by `LinkageIndicatorHelper` (Linkage Indicator and linked power side of Linked Dual Input Indicator); linked secondary/mode-only behavior remains unchanged.
+
+
+================================================================================
+Glacier 0.1.8 v437 — AutoPortal UUID / Channel GUI Layout Fix
+================================================================================
+- Fixed the AutoPortal Hammer editor's `UUID / Channel` label drawing underneath/overlapping the UUID text field.
+- Root cause: the field began at `left + 64`, leaving only 52 px between the label origin and the text box even though the label is wider at normal Minecraft font metrics/GUI scales.
+- Moved the label onto its own row and placed the UUID/channel text field full-width directly below it using the normal 12 px Glacier panel margins.
+- Shifted the portal-end controls down with the field and slightly increased the panel height so Primary/Secondary/Tertiary and Done/Cancel retain clean spacing.
+- No AutoPortal UUID/channel parsing, linking, Tri-Shot routing, or save behavior changed in this patch.
+
+================================================================================
+Glacier 0.1.8 v438 — Cube-Hopping Release Collision / Gravity Mod Support Fix
+================================================================================
+- Fixed the remaining `doCubeHopping=false` exploit where a player could jump, release a held PortalMod cube directly under their feet, and be collision-resolved onto the top of that cube for extra height/direction.
+- Root cause: v433 suppressed collision while the cube was still a passenger/held, but Gravity Mod's direct `ICollisionReader#getEntityCollisions` stream and PortalMod's appended synthetic cube-floor stream stopped suppressing the pair immediately after `stopRiding()`. The just-released cube could therefore become a new support surface in the same/next movement solve.
+- `PortalModCollisionReaderCubeFilterMixin` now suppresses both currently-held cubes and the former holder's just-released cube while the no-hopping gamerule is active. This covers Gravity Mod's authoritative alternate-gravity entity-collision query.
+- `PortalModAdditionalCubeCollisionFilterMixin` now applies the same held-or-recent-drop suppression to PortalMod's synthetic cube-floor shapes in ordinary entity collision.
+- Recent-drop suppression is now clearance-based instead of a blind 4-tick window: the specific former holder/cube pair remains non-colliding until their bodies are actually separated by a small safety margin, with a 20-tick hard timeout to prevent stale suppression.
+- `doCubeHopping=true` still intentionally restores held/release cube hopping behavior. Other players continue to collide with the dropped cube normally; only the player who just released that cube receives the short clearance grace.
+
+================================================================================
+Glacier 0.1.8 v439 — Linkage Indicator Power Arbitration / Non-Override Fix
+================================================================================
+- Fixed Linkage Indicators overriding power from ordinary Antline Indicators and third-party controllers on linked fizzlers/fields. Linkage power now participates in the same all-inputs-must-be-powered (AND) rule instead of owning the final active state.
+- Stock PortalMod Fizzlers: a powered Linkage input no longer forces the fizzler on if a normal indicator/cable controller keeps it off. An unpowered Linkage input still prevents ON requests at the setActive gate, avoiding the v434/v436 sound-spam regression.
+- Glacier custom fizzler/field emitters now combine LocalIndicatorHelper output with linked power instead of returning early whenever LinkageIndicatorHelper reports a state. Local and linked power sources must all be active; with no indicators, default-on behavior remains unchanged.
+- Combination Fizzlers now AND both direct and grouped Linkage power with their existing power-indicator state instead of letting a directly attached Linkage Indicator replace/override the ordinary power result. Mode-switch linkage behavior is unchanged.
+- Cable-box/addon compatibility from v434 remains intact: when no Linkage power provider exists Glacier does not interfere with stock PortalMod activation, and when Linkage is powered other controllers may still disable the field.
+
+
+================================================================================
+Glacier 0.1.8 v440 — Linkage Indicator Parallel-Power Arbitration Correction
+================================================================================
+- Corrected the v439 interpretation of Linkage power. Linkage Indicators are NOT an additional mandatory AND gate. They are a parallel power source: either the ordinary PortalMod/local indicator set OR a powered Linkage source may keep the fizzler/field active.
+- Stock PortalMod Fizzlers: when Linkage is unpowered, Glacier no longer blocks a native/addon ON request. Ordinary Antline Indicators and cable-box controllers can therefore power the fizzler back on. When Linkage itself is powered, OFF requests from the native/addon path are suppressed so Linkage can still hold the fizzler on without recreating the v434 on/off sound loop.
+- The stock TAIL hook now only forces ON when a real linked source is powered. An unpowered Linkage source does not force OFF; native PortalMod/addon activation remains authoritative in that case.
+- Glacier custom fizzler/field emitters now use parallel OR arbitration between their native/local-indicator aggregate and linked power. A powered local indicator can turn the field on while Linkage is off, and a powered Linkage Indicator can turn it on while the local-indicator aggregate is off.
+- Multiple Linkage power providers are now aggregated as parallel power sources as well: if at least one applicable Linkage power provider is active, the linked power output is active. Mode-switch linkage aggregation is unchanged.
+- Combination Fizzler power control now follows the same parallel-power rule while preserving default-on behavior when no power-control input exists. Mode-switch/secondary-mode behavior is unchanged.
+- Dark Fizzlers are included in the same linked-power arbitration; the v439 code fetched Linkage state there but did not actually apply it.
+- This keeps the v434 cable compatibility and v436 anti-sound-spam architecture while allowing ordinary indicators to power a linked fizzler instead of being overridden/suppressed by an unpowered Linkage Indicator.
+
+================================================================================
+Glacier 0.1.8 v441 — Revert Linkage Parallel-Power Experiment
+================================================================================
+- Reverted the v440 Linkage Indicator parallel/OR-power experiment at user request.
+- Restored the v439 arbitration semantics: Linkage power participates as a required input alongside ordinary/local indicator power rather than acting as an alternate power source.
+- Restored the v439 stock PortalMod fizzler guard/tail behavior and the same AND-style linkage behavior across Glacier custom fizzler/field emitters and Combination Fizzlers.
+- Kept the earlier v434/v436 architecture that avoids cancelling the full fizzler tick and prevents the repeated on/off sound spam regression.
+
+================================================================================
+Glacier 0.1.8 v442 — Cube Hopping Gamerule Authoritative Release-Collision Fix
+================================================================================
+- Fixed `doCubeHopping=false` still allowing the classic jump/drop-under-feet cube hop with essentially no change after v438.
+- Root cause #1: v438 only registered/suppressed a recent-drop pair when Glacier's model-collision profile was active. That made the gamerule silently stop applying whenever a cube was on PortalMod's legacy AABB path, model collisions were disabled/fallen back, or Gravity Mod owned a fallback path. The gamerule is now independent of model-collision mode and applies to every PortalMod `Cube`.
+- Root cause #2: PortalMod's normal DOWN-gravity `EntityMixin` builds its artificial cube-floor stream directly from `World#getEntities(...)`. That query could bypass the later shape-stream filters. Glacier now removes the held/recent-drop cube directly from that query while the former holder's movement collision is being solved.
+- Gravity Mod's alternate-gravity `World#getEntityCollisions(...)` redirect now excludes the held/recent-drop cube in the predicate before Gravity Mod ever turns it into a collision shape, instead of relying only on after-the-fact shape matching.
+- Gravity Mod's PortalMod support helper continues to exclude the same recent-drop pair, now with the model-profile dependency removed.
+- PortalMod's legacy `Cube#canCollideWith(player)` path now also respects the cube-hopping gamerule pair, covering configurations where model collision is disabled or unavailable.
+- Cube crowd/mutual-push is suppressed for the former holder/recently-dropped cube pair as well, so PortalMod/Gravity Mod cannot reintroduce the boost through the cube's own per-tick push logic.
+- A just-released cube is guaranteed non-supporting for its former holder for 8 ticks (0.4 s), then remains non-colliding until the two bodies are actually clear, with the existing 20-tick/1-second hard safety timeout. Re-picking the cube resets the release relationship on the next drop.
+- `doCubeHopping=true` still intentionally restores the classic exploit. Other players continue to collide with the dropped cube normally.
+
+
+================================================================================
+Glacier v446 — ApertureProps Cable Boxes / Tardaline Indicators Compatibility
+================================================================================
+- Verified the November 5 ApertureProps source. Its AutoPortalCableMixin already integrates virtual cable-box and Tardaline device votes by redirecting the native AutoPortalTileEntity.tick checkIndicators call. Glacier's AutoPortalIndicatorOutputFilterMixin performed an additional TAIL cleanup, forcibly writing POWERED=false whenever no *physical* allowed indicators existed; this incorrectly deactivated cable/Tardaline-powered AutoPortals each tick, producing rapid flicker/reopen/close cycles. Removed that conflicting TAIL intervention. PortalMod/AP now own powered transitions and AP LinkedAutoPortalTicker can close on real falling power edges. Glacier's per-Antline Allowed Outputs filtering remains.
+- Added optional runtime AperturePropsPowerCompatibility bridge, resolving AP DeviceDrivenTestElements.fold and CableDrivenTestElements.fold by cached reflection only if ApertureProps is installed. No compile-time dependency is introduced. AP virtual dark inputs count as unpowered controls, not as absent; this prevents native default-on behavior while a disconnected/dark cable still exists.
+- Glacier-only field emitter pairs now merge Tardaline device inputs across both emitter scans and cables attached to either end, with their native Antline indicator masks unchanged.
+- Dark Fizzler's distinct indicator scan now merges the same AP virtual inputs.
+- Combination Fizzler now incorporates AP virtual power inputs (not secondary-mode selectors) across both emitters; its existing power/secondary mode and linkage rules remain.
+- Laser Emitter, Battery Charger, and Clipbrush Zone concrete checkIndicators implementations now merge AP device and cable votes. Clipbrush's actual whole-boundary signal detector is also updated, since it bypasses its own checkIndicators method; feature-specific Antline output masks continue to apply only to physical indicators.
+- Sendificator now reads AP virtual inputs in the complete surrounding multi-block shell without broadening its stricter physical Antline attachment/mounting checks.
+- Glacier Cube Dropper multi-output batch/reset queries now include AP virtual power; the native PortalMod Cube Dropper tick remains delegated to AP's existing redirect, so no duplicate voting occurs. PMM vacuum-dropper custom indicator reads are likewise included.
+- Glacier Secondary Input, Dual Input, and Linked Dual Input Indicators also recognize AP's external cable/Tardaline hold states. These classes override PortalMod's base onAntlineActivation handler, so AP's base-method mixins alone did not prevent their recalculation from discarding the external signal. Undirected AP power drives Secondary's mode signal or Dual's power signal, without changing side-specific native controls.
+- Faith Plates, stock Fizzlers, Chamber Doors, and stock AutoPortals retain AP's own native redirect integrations. Do not independently fold AP votes in their original tick paths (double counting and contested state changes are the source of compatibility regressions).
+- All changes are additive to v445's Gravity Mod cube-hopping, Clipbrush, Orbit Cube, multi-output Dropper, and memory cleanup fixes. Forge compilation and live cross-mod tests are still required; no gameplay success claimed.

@@ -1,0 +1,1 @@
+Register LetteringHostTileEntityRenderer with TileEntityTypeInit.LETTERING_HOST on client setup.

@@ -1,0 +1,19 @@
+package net.portalmod.common.sorted.cube.glacier;
+
+import net.glacier.init.ItemInit;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.world.World;
+
+public class OldApertureFireCube extends FireCube {
+    public OldApertureFireCube(EntityType<? extends LivingEntity> entityType, World level) {
+        super(entityType, level);
+    }
+
+    @Override
+    public ItemStack getPickedResult(RayTraceResult target) {
+        return new ItemStack(ItemInit.OLD_APERTURE_FIRE_CUBE.get());
+    }
+}

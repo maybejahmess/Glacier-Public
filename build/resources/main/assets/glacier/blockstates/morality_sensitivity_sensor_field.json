@@ -1,0 +1,104 @@
+{
+  "variants": {
+    "powered=false,rotated=false,half=lower,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_green",
+      "y": 90
+    },
+    "powered=false,rotated=false,half=lower,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_green",
+      "x": 90,
+      "y": 180
+    },
+    "powered=false,rotated=false,half=lower,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_green"
+    },
+    "powered=false,rotated=false,half=upper,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_green",
+      "y": 90
+    },
+    "powered=false,rotated=false,half=upper,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_green",
+      "x": 90,
+      "y": 180
+    },
+    "powered=false,rotated=false,half=upper,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_green"
+    },
+    "powered=false,rotated=true,half=lower,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_horizontal_green",
+      "y": 270
+    },
+    "powered=false,rotated=true,half=lower,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_green",
+      "x": 90,
+      "y": 90
+    },
+    "powered=false,rotated=true,half=lower,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_horizontal_green",
+      "y": 180
+    },
+    "powered=false,rotated=true,half=upper,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_horizontal_green",
+      "y": 270
+    },
+    "powered=false,rotated=true,half=upper,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_green",
+      "x": 90,
+      "y": 90
+    },
+    "powered=false,rotated=true,half=upper,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_horizontal_green",
+      "y": 180
+    },
+    "powered=true,rotated=false,half=lower,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_red",
+      "y": 90
+    },
+    "powered=true,rotated=false,half=lower,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_red",
+      "x": 90,
+      "y": 180
+    },
+    "powered=true,rotated=false,half=lower,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_red"
+    },
+    "powered=true,rotated=false,half=upper,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_red",
+      "y": 90
+    },
+    "powered=true,rotated=false,half=upper,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_red",
+      "x": 90,
+      "y": 180
+    },
+    "powered=true,rotated=false,half=upper,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_red"
+    },
+    "powered=true,rotated=true,half=lower,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_horizontal_red",
+      "y": 270
+    },
+    "powered=true,rotated=true,half=lower,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_red",
+      "x": 90,
+      "y": 90
+    },
+    "powered=true,rotated=true,half=lower,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_bottom_horizontal_red",
+      "y": 180
+    },
+    "powered=true,rotated=true,half=upper,axis=x": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_horizontal_red",
+      "y": 270
+    },
+    "powered=true,rotated=true,half=upper,axis=y": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_red",
+      "x": 90,
+      "y": 90
+    },
+    "powered=true,rotated=true,half=upper,axis=z": {
+      "model": "glacier:block/morality_sensitivity_sensor_field_top_horizontal_red",
+      "y": 180
+    }
+  }
+}

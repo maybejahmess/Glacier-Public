@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "glacier:lettering_pixel"
+  },
+  "result": "glacier:lettering_full_stop",
+  "count": 1
+}

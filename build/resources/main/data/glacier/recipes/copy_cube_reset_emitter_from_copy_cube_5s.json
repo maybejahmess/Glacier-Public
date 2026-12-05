@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BI",
+    "BX",
+    "BI"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blackstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "X": {
+      "item": "glacier:copy_cube_5s"
+    }
+  },
+  "result": {
+    "item": "glacier:copy_cube_reset_emitter"
+  }
+}

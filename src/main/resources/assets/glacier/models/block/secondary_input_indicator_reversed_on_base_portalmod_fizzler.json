@@ -1,0 +1,8 @@
+{
+  "parent": "glacier:block/secondary_input_indicator_icon_overlay",
+  "textures": {
+    "back": "glacier:block/secondary_input_indicator_back",
+    "front": "glacier:block/secondary_input_indicator_reversed_on",
+    "icon": "portalmod:item/fizzler_emitter"
+  }
+}

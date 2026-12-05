@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AIA",
+    "COC",
+    "ATA"
+  ],
+  "key": {
+    "A": {
+      "item": "portalmod:antline"
+    },
+    "I": {
+      "item": "portalmod:antline_indicator"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "O": {
+      "item": "minecraft:observer"
+    },
+    "T": {
+      "item": "portalmod:trigger"
+    }
+  },
+  "result": {
+    "item": "glacier:mortality_sensitive_sensor_emitter"
+  }
+}

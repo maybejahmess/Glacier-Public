@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "glacier:permanent_copy_cube"
+  },
+  "result": "glacier:copy_cube_10s",
+  "count": 1
+}

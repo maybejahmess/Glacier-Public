@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "glacier:block/physics_repulsion_field_field_top"
+    }
+}

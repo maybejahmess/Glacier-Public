@@ -1,0 +1,22 @@
+{
+  "model_width_pixels": 13.0,
+  "model_height_pixels": 13.0,
+  "base_entity_width": 0.8,
+  "base_entity_height": 0.8,
+  "pixels_per_block": 16.0,
+  "description": "Shared Storage Cube collision profile. X/Y/Z use PortalMod CubeModel's visible centered -6.5..6.5 pixel envelope. The profile rotates with body yaw and scales from each cube's live dimensions, including Resize/Pehkui variants. Wall-corner false support is handled by the collision resolver rather than by offsetting the physical body vertically.",
+  "boxes": [
+    {
+      "from": [
+        -6.5,
+        -6.5,
+        -6.5
+      ],
+      "to": [
+        6.5,
+        6.5,
+        6.5
+      ]
+    }
+  ]
+}

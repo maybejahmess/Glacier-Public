@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: Glacier
+Specification-Vendor: 
+Specification-Version: 1
+Implementation-Title: Glacier-1.16.5
+Implementation-Version: 0.1.8
+Implementation-Vendor: 
+MixinConfigs: glacier.mixins.json
+
